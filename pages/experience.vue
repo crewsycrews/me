@@ -44,6 +44,14 @@ usePageSeo({
           ? "От первых сайтов и серверов до продуктов и команд. Проекты, над которыми я работал, и то, что помог им сделать."
           : "From early websites and servers to products and teams. The projects I worked on and what I helped them achieve." }}
       </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="/resume/danil-rodin-cv-ru.pdf" download class="resume-link">
+          {{ isRussian ? "Скачать резюме на русском" : "Download CV in Russian" }} <span aria-hidden="true">↓</span>
+        </a>
+        <a href="/resume/danil-rodin-cv-en.pdf" download class="resume-link">
+          {{ isRussian ? "Скачать резюме на английском" : "Download CV in English" }} <span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </header>
 
     <ol class="timeline" :aria-label="isRussian ? 'Опыт работы от нового к старому' : 'Work experience, newest first'">
@@ -85,6 +93,21 @@ usePageSeo({
 </template>
 
 <style scoped>
+.resume-link {
+  border: 1px solid rgb(212 239 153 / 0.4);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  color: #d4ef99;
+  font-size: 0.875rem;
+  transition: background-color 0.2s ease;
+}
+.resume-link:hover {
+  background: rgb(212 239 153 / 0.1);
+}
+.resume-link:focus-visible {
+  outline: 2px solid #d4ef99;
+  outline-offset: 3px;
+}
 .timeline {
   --axis: 0.625rem;
   position: relative;
