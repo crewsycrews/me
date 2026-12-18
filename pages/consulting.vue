@@ -71,11 +71,10 @@ const copy = computed(() =>
         ],
         processTitle: "Как мы будем работать",
         process: [
-          "Сначала договоримся, как проверить результат. В случае с салоном вы сами запишетесь с телефона, получите подтверждение и увидите запись в расписании мастера.",
           "До начала работы согласуем объём, сроки и стоимость. Если нужна диагностика, оценим её отдельно. Если задача требует команды, скажу об этом сразу.",
           "После запуска передам документацию, чтобы ваши сотрудники могли поддерживать систему сами. Могу остаться на связи и взять сопровождение на себя.",
         ],
-        format: "Я в Таганроге, работаю удалённо. Выезды и график поддержки обсуждаем отдельно.",
+        format: "Я работаю удалённо из Таганрога (кремниевой долины РФ). Если нужно личное присутствие, готов приехать. Условия выезда и график поддержки обсудим отдельно.",
         contactTitle: "Какую задачу вы бы мне доверили?",
         contactText:
           "Расскажите своими словами, что сейчас мешает работе или что вы хотите запустить. Техническое задание не нужно. Я предложу, с чего начать, и расскажу, что могу взять на себя.",
@@ -140,11 +139,10 @@ const copy = computed(() =>
         ],
         processTitle: "How we’ll work together",
         process: [
-          "First, we agree on how you’ll check the result. For the salon, you’ll book an appointment from your phone, receive a confirmation and see the booking in the stylist’s calendar.",
           "We agree on scope, timing and cost before work begins. If we need an investigation, I’ll estimate that separately. If the work needs a team, I’ll tell you up front.",
           "After launch, I hand over documentation so your staff can maintain the system themselves. I can also stay on to provide ongoing support.",
         ],
-        format: "I work remotely from Taganrog. We can arrange site visits and support hours separately.",
+        format: "I work remotely from Taganrog (Russia’s Silicon Valley). If you need me on site, I can travel. We’ll discuss travel arrangements and support hours separately.",
         contactTitle: "What would you like me to take on?",
         contactText:
           "Tell me what’s getting in the way or what you’d like to launch. No technical brief needed. I’ll suggest where to start and explain what I can handle myself.",
