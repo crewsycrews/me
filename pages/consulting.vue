@@ -7,221 +7,140 @@ const { locale, isRussian, localePath } = useSiteLocale();
 const contactHref = computed(() => isRussian.value
   ? "https://max.ru/u/f9LHodD0cOLwjANo6WChcNeE-FRCn1aMkH2eeM5r1KTcNSKjFSgVfz8R1M0"
   : "https://t.me/casiq");
-const currentClients = experience.flatMap((period) => period.projects.filter((project) => project.current ?? period.current));
+const currentClients = experience.flatMap((period) =>
+  period.projects.filter((project) => project.current ?? period.current),
+);
+
 const copy = computed(() =>
   isRussian.value
     ? {
-        title: "ИТ-консалтинг для бизнеса | Данил Родин",
+        title: "ИТ-командос для вашего бизнеса | Данил Родин",
         description:
-          "Разработка и запуск продуктов, интеграции, серверы и сети, помощь командам разработки. Данил Родин — ведущий разработчик с опытом Dallari, Sababuu, Домиленда и инфраструктуры отеля «Бристоль».",
-        eyebrow: "Данил Родин / ИТ для малого и среднего бизнеса",
-        heading: "Помогу запустить продукт и наладить ИТ вашего бизнеса",
+          "Как один разработчик с AI берёт на себя ИТ-задачи компании. Данил Родин о разработке продуктов, интеграциях и работе с сетью отеля «Бристоль».",
+        byline: "Данил Родин · В ИТ с 2015 года",
+        role: "ИТ-командос",
+        heading: "для вашего бизнеса",
         intro:
-          "Нужно запустить сервис, связать несколько систем или разобраться, почему приложение и сеть работают нестабильно? Я разрабатывал продукты с нуля, руководил командами и обслуживал серверы. Помогу выбрать решение и довести его до работающего результата.",
-        cta: "Обсудить задачу в MAX",
-        secondary: "Посмотреть, чем я могу помочь ↓",
-        note: "Напишите мне напрямую и опишите задачу своими словами — техническое задание не обязательно.",
-        servicesTitle: "С чем ко мне можно обратиться",
-        services: [
-          {
-            title: "Запустить или развить продукт",
-            text: "Спроектирую серверную часть, API и базу данных, разработаю веб-приложение или помогу с мобильным. Возьму на себя путь от первого рабочего варианта до запуска и последующих доработок.",
-            result: "Результат: работающий продукт с согласованными функциями и понятной архитектурой для дальнейшего развития.",
-          },
-          {
-            title: "Связать системы и убрать ручную работу",
-            text: "Соединю сервисы через API, настрою обмен данными и уведомления. Разработаю интеграцию с внешним поставщиком, внутренний сервис или корпоративный портал.",
-            result: "Результат: автоматизированный обмен данными с обработкой ошибок и меньшим количеством повторного ввода.",
-          },
-          {
-            title: "Подготовить приложение к росту",
-            text: "Найду узкие места в серверной части и базе данных. Помогу перенести данные и файлы, настроить автоматическую сборку и выпуск обновлений, подобрать инфраструктуру под нагрузку.",
-            result: "Результат: проверенные изменения, воспроизводимый выпуск обновлений и план переноса с возможностью отката.",
-          },
-          {
-            title: "Помочь команде разработки",
-            text: "Помогу превратить требования бизнеса в технические задачи, выбрать архитектуру и проверить код. Подключусь к сложной реализации и помогу разработчикам освоить подходы, которые они смогут поддерживать самостоятельно.",
-            result: "Результат: согласованные технические решения, задачи с приоритетами и переданные команде знания.",
-          },
-          {
-            title: "Наладить серверы, сеть и рабочие места",
-            text: "Возьму на себя системное администрирование: Linux и Windows, доступы сотрудников, локальную сеть, Wi-Fi, VPN, резервные копии и мониторинг. Помогу разобраться с унаследованной инфраструктурой.",
-            result:
-              "Результат: настроенная инфраструктура, документация и согласованный порядок обслуживания.",
-          },
-          {
-            title: "Разобраться, что происходит с ИТ",
-            text: "Изучу код, серверы и связи между системами, найду причины сбоев. Помогу оценить предложения подрядчиков и определить, какие изменения действительно нужны бизнесу.",
-            result:
-              "Результат: понятный список проблем и план действий с приоритетами.",
-          },
+          "Сегодня с помощью AI один опытный разработчик может делать то, ради чего раньше собирали команду. Я называю таких разработчиков ИТ‑командосами.",
+        offer:
+          "Я один из них. Могу сам разработать ваш сервис, связать его с учётной системой и настроить серверы. А после запуска — поддерживать всё это в рабочем состоянии.",
+        exampleLabel: "Представьте, что у вас парикмахерская",
+        exampleTitle: "Салон закрыт, а запись идёт",
+        example: [
+          "В десять вечера клиент решает записаться на утреннюю стрижку. У мастера есть свободное время, но ответить на звонок уже некому.",
+          "С помощью AI я сам добавлю на сайт форму записи, свяжу её с расписанием мастеров и настрою отправку подтверждений.",
         ],
-        storyTitle: "Опыт разработки, инфраструктуры и руководства",
-        story: [
-          "Я Данил Родин. Работаю в ИТ с 2015 года: начинал с сайтов и системного администрирования, затем перешёл к разработке продуктов. В Umbrella IT руководил командами из 3–6 разработчиков, проектировал архитектуру и сам писал код. В Sababuu отвечал за разработку приложения и инфраструктуру.",
-          "Этот опыт позволяет разбирать задачу целиком: от того, что нужно пользователю, до кода, базы данных и сервера. Могу самостоятельно выполнить работу или подключиться к вашей команде — с понятным объёмом ответственности и передачей знаний.",
-        ],
+        takeaway:
+          "Клиент сразу получает подтверждение на 10 утра. Мастер видит новую запись в своём расписании.",
+        storyTitle: "Что делает разработчика ИТ‑командосом?",
+        story:
+          "Я начинал с сайтов и системного администрирования. В Umbrella IT руководил командами из 3–6 разработчиков и сам писал код. В Sababuu отвечал за приложение и инфраструктуру.",
+        approach:
+          "Этот опыт помогает мне понять, где искать причину сбоя и как проверить решение. С AI я быстрее разбираюсь в чужом коде, пишу тесты и готовлю документацию. Так у меня хватает времени самому довести задачу до конца.",
         experienceLabel: "Все проекты и этапы работы →",
         clientsTitle: "С кем работаю сейчас",
-        clientsText: "Сейчас параллельно работаю с двумя клиентами:",
-        evidenceTitle: "Задачи, которые я уже решал",
+        evidenceTitle: "Как я обновил сеть в «Бристоле» с помощью AI",
         evidence: [
+          "В «Бристоле» нужно было заменить центральные коммутаторы. Отключаешь один такой коммутатор — и без сети может остаться весь отель. При этом часть подписей на портах устарела, а на схеме остались соединения, которых давно не было.",
+          "AI помог мне разобрать данные с оборудования. Я сверил их с тем, как на самом деле подключены кабели в стойках, и записал, в какой порт на новом оборудовании нужно перенести каждый кабель.",
+          "Ночью я переносил подключения поэтапно, проверяя связь после каждого шага. Старое оборудование держал наготове на случай отката. У отеля осталась актуальная схема сети. Позже по ней я отделил гостевой Wi-Fi от сети сотрудников.",
+        ],
+        links: [
+          { path: "/blog/2026-09-07-hotel-admin-part-2", label: "Как я менял сеть →" },
+          { path: "/blog/2026-10-15-hotel-admin-part-3", label: "Гостевой Wi-Fi →" },
+          { path: "/blog/2026-09-04-hotel-admin-part-1", label: "Обновление сервера →" },
+        ],
+        servicesTitle: "Какие задачи я могу взять на себя",
+        services: [
           {
-            title: "Dallari и Rent Responsibly — запуск с нуля",
-            text: "Разработал и запустил маркетплейс для продуктовой розницы и платформу сообществ арендодателей в США. Для Dallari спроектировал отдельный сервис обмена данными с учётной системой.",
+            title: "Запустить продукт",
+            text: "Разберусь, как работают ваши сотрудники или клиенты, соберу первую версию сайта или приложения, подключу нужные сервисы и выпущу обновления по отзывам пользователей.",
           },
           {
-            title: "Sababuu — приложение и инфраструктура",
-            text: "Перевёл базу с MySQL на PostgreSQL, настроил Kubernetes с автоматическим масштабированием под нагрузку и выпуском обновлений через GitOps. Руководил переходом от приложения с WebView к полноценному React Native-приложению.",
+            title: "Убрать ручную работу",
+            text: "Свяжу сайт, склад и учётную систему. Настрою обмен заказами, ценами и остатками, чтобы сотрудникам не приходилось переносить данные вручную.",
           },
           {
-            title: "Домиленд — интеграции и хранение файлов",
-            text: "Интегрировал Ujin для управления устройствами умного дома. Перенёс хранение файлов из локального хранилища на сервере в S3 Object Storage.",
-          },
-          {
-            title: "Пкаско — быстрее расчёты, больше интеграций",
-            text: "Подключал API страховых компаний и разрабатывал административную часть агрегатора ОСАГО и КАСКО. Оптимизировал расчёт страховых премий, сократив время ответа примерно на 20–30%.",
-          },
-          {
-            title: "«Бристоль» — сервер и сеть работающего отеля",
-            text: "Обновил сервер с 4 до 20 ядер без замены всей платформы. Восстановил схему сети и поэтапно заменил корневые коммутаторы, сохранив оборудование для отката и задокументировав соединения.",
-            links: [
-              { path: "/blog/2026-09-04-hotel-admin-part-1", label: "Обновление сервера →" },
-              { path: "/blog/2026-09-07-hotel-admin-part-2", label: "Замена сети →" },
-            ],
-          },
-          {
-            title: "«РУСТ» — ИТ для более 200 пользователей",
-            text: "Обслуживал серверы и сеть, ввёл в домен более 150 компьютеров. Создал корпоративный портал с авторизацией через Active Directory и единым справочником сотрудников.",
+            title: "Наладить работу ИТ",
+            text: "Найду причину сбоев, настрою серверы, сеть, доступы и резервные копии. Если у вас есть разработчики, могу вместе с ними разобрать сложную задачу и передать им решение.",
           },
         ],
-        processTitle: "Как будем работать",
-        steps: [
-          {
-            title: "Обсудим ситуацию",
-            text: "Расскажите, чем занимается бизнес, что сейчас не работает или чего хотите добиться. Определим, какую задачу имеет смысл решать.",
-          },
-          {
-            title: "Согласуем объём и стоимость",
-            text: "Предложу следующий шаг: консультацию, обследование или конкретную работу. До начала договоримся о результате, сроках и цене. Если нужна диагностика, отдельно определим её объём.",
-          },
-          {
-            title: "Выполним и проверим",
-            text: "Внесу согласованные изменения, проверю результат и передам документацию. Для действующих систем заранее обсудим окно работ и способ возврата к прежнему состоянию.",
-          },
+        processTitle: "Как мы будем работать",
+        process: [
+          "Сначала договоримся, как проверить результат. В случае с салоном вы сами запишетесь с телефона, получите подтверждение и увидите запись в расписании мастера.",
+          "До начала работы согласуем объём, сроки и стоимость. Если нужна диагностика, оценим её отдельно. Если задача требует команды, скажу об этом сразу.",
+          "После запуска передам документацию, чтобы ваши сотрудники могли поддерживать систему сами. Могу остаться на связи и взять сопровождение на себя.",
         ],
-        format:
-          "Можно обратиться за разовой консультацией, отдельным проектом или регулярным сопровождением. Я в Таганроге, работаю удалённо; необходимость и возможность выезда обсудим отдельно. График поддержки и время реакции согласуем под вашу задачу.",
-        contactTitle: "Обсудим вашу задачу",
+        format: "Я в Таганроге, работаю удалённо. Выезды и график поддержки обсуждаем отдельно.",
+        contactTitle: "Какую задачу вы бы мне доверили?",
         contactText:
-          "Расскажите, что хотите запустить или улучшить, что уже есть и кто работает над задачей. Если возник сбой — опишите, кому он мешает и насколько срочно нужно разобраться.",
+          "Расскажите своими словами, что сейчас мешает работе или что вы хотите запустить. Техническое задание не нужно. Я предложу, с чего начать, и расскажу, что могу взять на себя.",
+        cta: "Обсудить задачу в MAX",
         emailLabel: "Или напишите на почту",
       }
     : {
-        title: "IT consulting for businesses | Danil Rodin",
+        title: "An IT commando for your business | Danil Rodin",
         description:
-          "Product development, integrations, servers, networks and engineering team support. Danil Rodin, a lead developer with experience at Dallari, Sababuu, Domiland and Bristol Hotel.",
-        eyebrow: "Danil Rodin / IT for small and medium businesses",
-        heading: "Helping you launch products and get your business IT in order",
+          "How one developer uses AI to handle a company's IT needs. Danil Rodin on building products, connecting systems and upgrading a hotel network.",
+        byline: "Danil Rodin · In IT since 2015",
+        role: "An IT commando",
+        heading: "for your business",
         intro:
-          "Need to launch a service, connect several systems or understand why your application and network are unreliable? I have built products from scratch, led teams and maintained servers. I can help choose a solution and deliver it.",
-        cta: "Discuss your task on Telegram",
-        secondary: "See how I can help ↓",
-        note: "Message me directly and describe your task in your own words. You do not need a technical specification.",
-        servicesTitle: "What I can help with",
+          "With AI, an experienced developer can now take on work that used to call for a whole team. I call developers like that IT commandos.",
+        offer:
+          "I'm one of them. I can build your service from scratch, connect it to your business software and keep it running, right down to the servers.",
+        exampleLabel: "Imagine you run a hair salon",
+        exampleTitle: "Your salon is closed. Can clients still book?",
+        example: [
+          "It’s 10 pm. A client wants a haircut tomorrow morning. Your stylist has an opening, but no one’s there to pick up the phone.",
+          "With AI, I can handle the whole job myself. I’ll add a booking form to your website, connect it to your stylists’ calendars and set up automatic confirmations.",
+        ],
+        takeaway:
+          "The client gets confirmation of a 10 am appointment right away. The booking appears in the stylist’s calendar.",
+        storyTitle: "What makes an IT commando?",
+        story:
+          "I started out building websites and managing servers. At Umbrella IT, I led teams of three to six developers while writing code myself. At Sababuu, I was responsible for both the app and its infrastructure.",
+        approach:
+          "That experience tells me where to look for the cause of a failure and how to verify the fix. AI speeds up the work of reading unfamiliar code, writing tests and documenting changes. That gives me time to see the whole job through myself.",
+        experienceLabel: "Explore my work history →",
+        clientsTitle: "Current clients",
+        evidenceTitle: "How I used AI to upgrade the network at Bristol Spa Hotel",
+        evidence: [
+          "Bristol Spa Hotel needed new core switches. Disconnecting just one could take the whole hotel offline, and the cable labels didn’t always match the old diagrams.",
+          "AI helped me interpret the data from the switches. I checked it against the actual cables in the racks and mapped each connection from its old port to its new one.",
+          "I moved the connections in stages at night, checking connectivity after each step and keeping the old equipment ready in case I needed to roll back. The hotel now had an accurate network map. I later used it to separate guest Wi-Fi from the staff network.",
+        ],
+        links: [
+          { path: "/blog/2026-09-07-hotel-admin-part-2", label: "Replacing the switches →" },
+          { path: "/blog/2026-10-15-hotel-admin-part-3", label: "Guest Wi-Fi →" },
+          { path: "/blog/2026-09-04-hotel-admin-part-1", label: "Server upgrade →" },
+        ],
+        servicesTitle: "What I can take on",
         services: [
           {
-            title: "Launch or develop a product",
-            text: "I design backends, APIs and databases, build web applications and help with mobile development. I can take a product from its first working version through launch and subsequent improvements.",
-            result: "Outcome: a working product with agreed features and a clear architecture for further development.",
+            title: "Launch a product",
+            text: "I learn how your staff or customers work, build the first version of your site or app, connect the services it needs and release improvements based on user feedback.",
           },
           {
-            title: "Connect systems and reduce manual work",
-            text: "I connect services through APIs and set up data exchange and notifications. I can build an integration with an external provider, an internal service or an intranet portal.",
-            result: "Outcome: automated data exchange with error handling and less duplicate data entry.",
+            title: "Cut down on manual work",
+            text: "I connect your store, warehouse and accounting software so orders, prices and stock levels stay in sync without staff having to retype them.",
           },
           {
-            title: "Prepare an application for growth",
-            text: "I investigate backend and database bottlenecks, help migrate data and files, automate builds and releases, and select infrastructure for your workload.",
-            result: "Outcome: verified changes, repeatable releases and a migration plan with a rollback option.",
-          },
-          {
-            title: "Support your engineering team",
-            text: "I help translate business requirements into technical tasks, choose architecture and review code. I can take on complex implementation work and help developers adopt approaches they can maintain independently.",
-            result: "Outcome: agreed technical decisions, prioritised tasks and knowledge shared with the team.",
-          },
-          {
-            title: "Look after servers, networks and workstations",
-            text: "I handle system administration: Linux and Windows, staff access, local networks, Wi-Fi, VPNs, backups and monitoring. I can also untangle inherited infrastructure.",
-            result:
-              "Outcome: configured infrastructure, documentation and an agreed maintenance process.",
-          },
-          {
-            title: "Understand what is happening with your IT",
-            text: "I review code, servers and connections between systems to find the causes of failures. I can assess vendor proposals and identify the changes your business actually needs.",
-            result:
-              "Outcome: a clear list of issues and a prioritised action plan.",
+            title: "Keep your IT running",
+            text: "I investigate outages and set up servers, networks, access controls and backups. If you have developers, I can work through a tricky issue with them and hand over the solution.",
           },
         ],
-        storyTitle: "Experience in development, infrastructure and leadership",
-        story: [
-          "I'm Danil Rodin. I have worked in IT since 2015, starting with websites and system administration before moving into product development. At Umbrella IT, I led teams of 3–6 developers, designed architecture and wrote code. At Sababuu, I was responsible for application development and infrastructure.",
-          "This background lets me work through a problem as a whole, from user needs to code, databases and servers. I can deliver the work independently or join your team, with a clear scope of responsibility and knowledge transfer.",
+        processTitle: "How we’ll work together",
+        process: [
+          "First, we agree on how you’ll check the result. For the salon, you’ll book an appointment from your phone, receive a confirmation and see the booking in the stylist’s calendar.",
+          "We agree on scope, timing and cost before work begins. If we need an investigation, I’ll estimate that separately. If the work needs a team, I’ll tell you up front.",
+          "After launch, I hand over documentation so your staff can maintain the system themselves. I can also stay on to provide ongoing support.",
         ],
-        experienceLabel: "All projects and career milestones →",
-        clientsTitle: "Who I work with now",
-        clientsText: "Currently working with two clients in parallel:",
-        evidenceTitle: "Problems I have already solved",
-        evidence: [
-          {
-            title: "Dallari and Rent Responsibly — built from scratch",
-            text: "Built and launched a grocery retail marketplace and a platform for US landlord communities. For Dallari, I designed a dedicated service to exchange data with the client's accounting system.",
-          },
-          {
-            title: "Sababuu — application and infrastructure",
-            text: "Migrated the database from MySQL to PostgreSQL and set up Kubernetes with load-based autoscaling and GitOps releases. Led the move from a WebView-based application to a full React Native app.",
-          },
-          {
-            title: "Domiland — integrations and file storage",
-            text: "Integrated Ujin for smart home device management. Migrated file storage from local storage on the server to S3 Object Storage.",
-          },
-          {
-            title: "PKASKO — faster calculations, more integrations",
-            text: "Integrated insurer APIs and developed the administration interface for a car insurance aggregator. Optimised premium calculations, reducing response times by approximately 20–30%.",
-          },
-          {
-            title: "Bristol — servers and networking in an operating hotel",
-            text: "Upgraded the server from 4 to 20 cores without replacing the entire platform. Mapped the network and replaced core switches in stages, retaining hardware for rollback and documenting the connections.",
-            links: [
-              { path: "/blog/2026-09-04-hotel-admin-part-1", label: "Server upgrade →" },
-              { path: "/blog/2026-09-07-hotel-admin-part-2", label: "Network migration →" },
-            ],
-          },
-          {
-            title: "RUST — IT for over 200 users",
-            text: "Maintained servers and networking and joined over 150 computers to the domain. Built an intranet portal with Active Directory sign-in and a shared employee directory.",
-          },
-        ],
-        processTitle: "How we can work together",
-        steps: [
-          {
-            title: "Discuss the situation",
-            text: "Tell me about your business, what is not working or what you want to achieve. We will identify the problem worth solving.",
-          },
-          {
-            title: "Agree on scope and cost",
-            text: "I will suggest a consultation, an assessment or a specific piece of work. We agree on the outcome, timing and price before starting. If diagnosis is needed, we scope it separately.",
-          },
-          {
-            title: "Implement and verify",
-            text: "I make the agreed changes, check the outcome and hand over documentation. For live systems, we discuss a maintenance window and a rollback plan in advance.",
-          },
-        ],
-        format:
-          "You can engage me for a consultation, a project or ongoing support. I am based in Taganrog and work remotely; we can discuss the need and feasibility of a site visit separately. Support hours and response times are agreed for your task.",
-        contactTitle: "Let's discuss your task",
+        format: "I work remotely from Taganrog. We can arrange site visits and support hours separately.",
+        contactTitle: "What would you like me to take on?",
         contactText:
-          "Tell me what you want to launch or improve, what you already have and who is working on it. If something has failed, describe who is affected and how urgently it needs attention.",
+          "Tell me what’s getting in the way or what you’d like to launch. No technical brief needed. I’ll suggest where to start and explain what I can handle myself.",
+        cta: "Message me on Telegram",
         emailLabel: "Or send me an email",
       },
 );
@@ -243,140 +162,120 @@ usePageSeo({
 
 <template>
   <article class="consulting mx-auto w-full max-w-4xl px-3 pb-12 text-left sm:px-6">
-    <header class="py-7 sm:py-12">
-      <p class="text-sm text-[#d4ef99]">{{ copy.eyebrow }}</p>
-      <h1 class="mt-5 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">
+    <header class="hero">
+      <p class="byline text-sm">{{ copy.byline }}</p>
+      <h1 class="font-bold">
+        <span class="block text-[#d4ef99]">{{ copy.role }}</span>
         {{ copy.heading }}
       </h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-white/75">
-        {{ copy.intro }}
-      </p>
-      <div class="mt-7 flex flex-wrap items-center gap-5">
-        <a :href="contactHref" class="contact-link" data-analytics-event="messenger_open" :data-analytics-channel="isRussian ? 'max' : 'telegram'" data-analytics-position="consulting_hero"
-          >{{ copy.cta }} <span aria-hidden="true">↗</span></a
-        >
-        <a
-          href="#services"
-          class="text-sm underline decoration-[#d4ef99]/40 underline-offset-4"
-          >{{ copy.secondary }}</a
-        >
-      </div>
-      <p class="mt-4 max-w-xl text-sm text-white/60">{{ copy.note }}</p>
-    </header>
-
-    <section id="services" aria-labelledby="services-title" class="section">
-      <h2 id="services-title">{{ copy.servicesTitle }}</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        <div
-          v-for="service in copy.services"
-          :key="service.title"
-          class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"
-        >
-          <h3 class="text-xl leading-snug text-[#d4ef99]">
-            {{ service.title }}
-          </h3>
-          <p class="mt-3 text-white/75">{{ service.text }}</p>
-          <p class="mt-4 border-t border-white/10 pt-4 text-sm">
-            {{ service.result }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="story-title" class="section">
-      <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+      <div class="portrait">
         <img
           src="/assets/images/avatar.png"
           :alt="isRussian ? 'Данил Родин' : 'Danil Rodin'"
-          width="80"
-          height="80"
-          loading="lazy"
-          class="h-20 w-20 shrink-0 rounded-xl border border-[#d4ef99]/40 object-cover"
+          width="225"
+          height="280"
+          class="w-full object-cover"
         />
-        <h2 id="story-title">{{ copy.storyTitle }}</h2>
       </div>
-      <p
-        v-for="paragraph in copy.story"
-        :key="paragraph"
-        class="mt-5 text-white/75"
-      >
+      <div class="intro space-y-4 text-base sm:text-lg">
+        <p>{{ copy.intro }}</p>
+        <p class="text-white/75">{{ copy.offer }}</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="example-title" class="section">
+      <p class="mb-3 text-sm text-[#d4ef99]">{{ copy.exampleLabel }}</p>
+      <h2 id="example-title">{{ copy.exampleTitle }}</h2>
+      <p v-for="paragraph in copy.example" :key="paragraph" class="mt-4 text-white/75">
         {{ paragraph }}
       </p>
-      <NuxtLink
-        :to="localePath('/experience')"
-        class="mt-5 inline-block text-sm underline decoration-[#d4ef99]/40 underline-offset-4"
-        >{{ copy.experienceLabel }}</NuxtLink
-      >
-      <div class="mt-7 rounded-xl border border-white/10 p-5">
-        <h3 class="text-lg">{{ copy.clientsTitle }}</h3>
-        <p class="mt-2 text-sm text-white/65">{{ copy.clientsText }}</p>
-        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-          <li v-for="client in currentClients" :key="client.href">
-            <a :href="client.href" target="_blank" rel="noopener noreferrer" class="underline decoration-[#d4ef99]/40 underline-offset-4">
-              {{ client.name[locale] }} <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+      <p class="mt-6 border-l-2 border-[#d4ef99] pl-5 text-lg text-[#d4ef99]">
+        {{ copy.takeaway }}
+      </p>
     </section>
 
     <section aria-labelledby="evidence-title" class="section">
       <h2 id="evidence-title">{{ copy.evidenceTitle }}</h2>
-      <div class="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2">
-        <div
-          v-for="item in copy.evidence"
-          :key="item.title"
-          class="border-l-2 border-[#d4ef99]/40 pl-5"
+      <p v-for="paragraph in copy.evidence" :key="paragraph" class="mt-4 text-white/75">
+        {{ paragraph }}
+      </p>
+      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <NuxtLink
+          v-for="link in copy.links"
+          :key="link.path"
+          :to="localePath(link.path)"
+          class="underline decoration-[#d4ef99]/40 underline-offset-4"
+          >{{ link.label }}</NuxtLink
         >
-          <h3 class="text-xl">{{ item.title }}</h3>
-          <p class="mt-2 text-white/75">{{ item.text }}</p>
-          <NuxtLink
-            v-for="link in item.links"
-            :key="link.path"
-            :to="localePath(link.path)"
-            class="mr-4 mt-3 inline-block text-sm underline decoration-[#d4ef99]/40 underline-offset-4"
-            >{{ link.label }}</NuxtLink
+      </div>
+    </section>
+
+    <section aria-labelledby="story-title" class="section">
+      <h2 id="story-title">{{ copy.storyTitle }}</h2>
+      <p class="mt-4 text-white/75">{{ copy.story }}</p>
+      <p class="mt-4 text-white/75">{{ copy.approach }}</p>
+      <NuxtLink
+        :to="localePath('/experience')"
+        class="mt-4 inline-block text-sm underline decoration-[#d4ef99]/40 underline-offset-4"
+        >{{ copy.experienceLabel }}</NuxtLink
+      >
+      <h3 class="mt-7 text-xl">{{ copy.clientsTitle }}</h3>
+      <ul class="mt-4 grid gap-5 sm:grid-cols-2">
+        <li v-for="client in currentClients" :key="client.href" class="border-l border-white/25 pl-4">
+          <a
+            :href="client.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-[#d4ef99]/40 underline-offset-4"
           >
-        </div>
+            {{ client.name[locale] }} <span aria-hidden="true">↗</span>
+          </a>
+          <p class="mt-2 text-sm text-white/75">{{ client.description[locale] }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="services" aria-labelledby="services-title" class="section">
+      <h2 id="services-title">{{ copy.servicesTitle }}</h2>
+      <div
+        v-for="service in copy.services"
+        :key="service.title"
+        class="mt-6 grid gap-2 sm:grid-cols-[14rem_1fr] sm:gap-6"
+      >
+        <h3 class="text-lg text-[#d4ef99]">{{ service.title }}</h3>
+        <p class="text-white/75">{{ service.text }}</p>
       </div>
     </section>
 
     <section aria-labelledby="process-title" class="section">
       <h2 id="process-title">{{ copy.processTitle }}</h2>
-      <ol class="mt-6 space-y-6">
-        <li
-          v-for="(step, index) in copy.steps"
-          :key="step.title"
-          class="flex gap-4"
-        >
-          <span aria-hidden="true" class="pt-1 text-sm text-[#d4ef99]"
-            >0{{ index + 1 }}</span
-          >
-          <div>
-            <h3 class="text-xl">{{ step.title }}</h3>
-            <p class="mt-2 text-white/75">{{ step.text }}</p>
-          </div>
-        </li>
-      </ol>
-      <p
-        class="mt-7 rounded-xl border border-white/10 p-5 text-sm text-white/70"
-      >
-        {{ copy.format }}
+      <p v-for="paragraph in copy.process" :key="paragraph" class="mt-4 text-white/75">
+        {{ paragraph }}
       </p>
+      <p class="mt-5 text-sm text-white/65">{{ copy.format }}</p>
     </section>
 
     <section
       aria-labelledby="contact-title"
-      class="mt-10 rounded-2xl border border-[#d4ef99]/30 bg-[#d4ef99]/[0.04] p-6 sm:p-8"
+      class="rounded-2xl border border-[#d4ef99]/30 bg-[#d4ef99]/[0.04] p-5 sm:p-8"
     >
       <h2 id="contact-title">{{ copy.contactTitle }}</h2>
       <p class="mt-4 max-w-2xl text-white/75">{{ copy.contactText }}</p>
-      <a :href="contactHref" class="contact-link mt-6" data-analytics-event="messenger_open" :data-analytics-channel="isRussian ? 'max' : 'telegram'" data-analytics-position="consulting_contact"
+      <a
+        :href="contactHref"
+        class="contact-link mt-6"
+        data-analytics-event="messenger_open"
+        :data-analytics-channel="isRussian ? 'max' : 'telegram'"
+        data-analytics-position="consulting_contact"
         >{{ copy.cta }} <span aria-hidden="true">↗</span></a
       >
       <p class="mt-4 text-sm text-white/60">
         {{ copy.emailLabel }}:
-        <a href="mailto:danre1@bk.ru" class="underline underline-offset-4" data-analytics-event="email_open" data-analytics-position="consulting_contact"
+        <a
+          href="mailto:danre1@bk.ru"
+          class="underline underline-offset-4"
+          data-analytics-event="email_open"
+          data-analytics-position="consulting_contact"
           >danre1@bk.ru</a
         >
       </p>
@@ -387,15 +286,85 @@ usePageSeo({
 <style scoped>
 .consulting {
   line-height: 1.65;
+  text-wrap: pretty;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 4rem;
+  grid-template-areas:
+    "byline portrait"
+    "heading heading"
+    "intro intro";
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1rem 2.5rem;
+}
+.byline {
+  grid-area: byline;
+  text-wrap: balance;
+  color: rgb(255 255 255 / 0.7);
+}
+.hero h1 {
+  grid-area: heading;
+  font-size: clamp(1.65rem, 8.7vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.intro {
+  grid-area: intro;
+}
+.portrait {
+  grid-area: portrait;
+  position: relative;
+}
+.portrait img {
+  aspect-ratio: 1;
+  height: auto;
+}
+.portrait::before,
+.portrait::after {
+  content: "";
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  border-color: #d4ef99;
+}
+.portrait::before {
+  top: -5px;
+  left: -5px;
+  border-width: 1px 0 0 1px;
+}
+.portrait::after {
+  right: -5px;
+  bottom: -5px;
+  border-width: 0 1px 1px 0;
+}
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr 25%;
+    grid-template-areas:
+      "byline portrait"
+      "heading portrait"
+      "intro portrait";
+    column-gap: 3rem;
+    padding-block: 2rem 3.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 5.5vw, 3.5rem);
+  }
+  .portrait img {
+    aspect-ratio: 225 / 280;
+  }
 }
 .consulting h2 {
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.3;
+  text-wrap: balance;
 }
 .section {
   border-top: 1px solid rgb(255 255 255 / 0.1);
-  padding-block: 2rem;
+  padding-block: 2.5rem;
   scroll-margin-top: 8rem;
 }
 .contact-link {
