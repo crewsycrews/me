@@ -38,9 +38,9 @@ in the sitemap audit.
 
 Отдельный сервис на Node.js 24 с Docker Compose, SQLite и атрибуцией переходов:
 [инструкция по настройке и развёртыванию](bots/cassiopeia/README.md).
-Обе кнопки обращения на `/consulting` ведут напрямую в личный чат Данила в MAX,
-а на `/en/consulting` — в личный Telegram, без бота и передачи UTM в сервис
-атрибуции. Кнопка Telegram на главной также ведёт в личный Telegram.
+Русская страница `/consulting` отправляет заявки из формы в «Кассеопею» для
+уведомления владельца в MAX. Значок MAX на странице открывает личный чат Данила,
+а `/en/consulting` и кнопка Telegram на главной ведут в личный Telegram.
 Проверки без сборки и реальных отправок: `npm run test:leads` под Node.js 24.
 Отдельный workflow **Cassiopeia Deploy** запускает деплой бота на `crews-main-msk`
 при push в `master`, если изменились `bots/cassiopeia/**`, `public/lead-attribution.js`,
@@ -300,9 +300,11 @@ The site pushes these events to `dataLayer` when a visitor activates a link:
 - `messenger_open`: Telegram or MAX contact link; `contact_channel` is `telegram` or `max`.
 - `email_open`: email contact link.
 - `consulting_open`: the homepage link to the consulting page.
+- `consulting_form_open`: a link to the form on the Russian consulting page.
+- `consulting_form_submit`: the API has accepted the form and queued its notification.
 
-Each event includes `link_position` and `page_path`. These are link activations,
-not confirmation that a message was sent. To send them to GA4, configure a GTM
+Each event includes `link_position` and `page_path`. Messenger and email link
+activations do not confirm a message was sent. To send these events to GA4, configure a GTM
 Custom Event trigger and GA4 Event tag for each event, map the desired data layer
 variables, and publish the container. Check the events in GTM Preview and GA4
 DebugView after deployment. Avoid collecting link URLs, which may contain

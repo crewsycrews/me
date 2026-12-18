@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
+import { createConsultingHandler } from './consulting.mjs';
 
 function validPath(value) {
   return typeof value === 'string' && value.length <= 2048 && value.startsWith('/') && !value.startsWith('//') && !/[?#\r\n]/.test(value);
@@ -34,8 +35,9 @@ export function parseAttribution(url) {
   return { source: 'website', page: item.path, first: item, last: item };
 }
 
-export function createHttpServer({ store, botUsername, ownerUserId, health, webhookSecret, onUpdate }) {
+export function createHttpServer({ store, botUsername, ownerUserId, health, webhookSecret, onUpdate, consulting }) {
   let bucket = { since: Date.now(), count: 0 };
+  const handleConsulting = createConsultingHandler({ store, ownerUserId, ...consulting });
   return createServer({ maxHeaderSize: 65536, requestTimeout: 10000, headersTimeout: 10000 }, async (req, res) => {
     const send = (status, text, headers = {}) => {
       res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store',
@@ -45,6 +47,9 @@ export function createHttpServer({ store, botUsername, ownerUserId, health, webh
     if (Buffer.byteLength(req.url || '') > 49152) return send(414, 'Ссылка слишком длинная. Сократите UTM-параметры.');
     let url;
     try { url = new URL(req.url, 'http://localhost'); } catch { return send(400, 'Invalid URL'); }
+    if (url.pathname === '/consulting/lead' || url.pathname === '/consulting/phone') {
+      return handleConsulting(req, send, url.pathname);
+    }
     if (url.pathname === '/webhook') {
       if (req.method !== 'POST') return send(405, 'Method not allowed', { Allow: 'POST' });
       const supplied = Buffer.from(String(req.headers['x-max-bot-api-secret'] || ''));

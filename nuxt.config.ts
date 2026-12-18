@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const appBaseURL = "/";
 const yandexMetrikaId = 112425727;
@@ -46,9 +47,11 @@ export default defineNuxtConfig({
   modules: ["@nuxtjs/tailwindcss", "@nuxt/content"],
   runtimeConfig: {
     seoBlogPosts: blogPosts,
+    consultingPreviewPhone: "",
     public: {
       siteUrl: "https://danilrodin.ru",
       yandexMetrikaId,
+      consultingApi: "https://cassey.danilrodin.ru",
     },
   },
   app: {
@@ -115,6 +118,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     },
   },
   nitro: {
+    handlers: [{
+      route: "/api/consulting/phone",
+      handler: fileURLToPath(new URL("./server/utils/consulting-preview-phone.ts", import.meta.url)),
+      env: "dev",
+    }],
     hooks: {
       "prerender:generate": (route, nitro) => {
         if (route.route === "/" && route.contents) {

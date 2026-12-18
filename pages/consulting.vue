@@ -4,9 +4,7 @@ import { experience } from "~/data/experience";
 definePageMeta({ alias: ["/en/consulting"] });
 
 const { locale, isRussian, localePath } = useSiteLocale();
-const contactHref = computed(() => isRussian.value
-  ? "https://max.ru/u/f9LHodD0cOLwjANo6WChcNeE-FRCn1aMkH2eeM5r1KTcNSKjFSgVfz8R1M0"
-  : "https://t.me/casiq");
+const maxHref = "https://max.ru/u/f9LHodD0cOLwjANo6WChcNeE-FRCn1aMkH2eeM5r1KTcNSKjFSgVfz8R1M0";
 const currentClients = experience.flatMap((period) =>
   period.projects.filter((project) => project.current ?? period.current),
 );
@@ -78,8 +76,7 @@ const copy = computed(() =>
         contactTitle: "Какую задачу вы бы мне доверили?",
         contactText:
           "Расскажите своими словами, что сейчас мешает работе или что вы хотите запустить. Техническое задание не нужно. Я предложу, с чего начать, и расскажу, что могу взять на себя.",
-        cta: "Обсудить задачу в MAX",
-        emailLabel: "Или напишите на почту",
+        cta: "Получить первичный разбор задачи",
       }
     : {
         title: "An IT commando🫡 for your business | Danil Rodin",
@@ -186,6 +183,14 @@ usePageSeo({
       <div class="intro space-y-4 text-base sm:text-lg">
         <p>{{ copy.intro }}</p>
         <p class="text-white/75">{{ copy.offer }}</p>
+        <div v-if="isRussian" class="flex flex-wrap items-center gap-3">
+          <a
+            href="#consulting-contact"
+            class="contact-link primary-contact"
+            data-analytics-event="consulting_form_open"
+            data-analytics-position="consulting_hero"
+          >{{ copy.cta }}</a>
+        </div>
       </div>
     </header>
 
@@ -200,6 +205,13 @@ usePageSeo({
         </p>
       </div>
       <ConsultingIllustration scene="network" class="diagram" />
+      <a
+        v-if="isRussian"
+        href="#consulting-contact"
+        class="contact-link w-fit"
+        data-analytics-event="consulting_form_open"
+        data-analytics-position="consulting_bristol_case"
+      >Обсудить похожую задачу</a>
       <div class="col-span-full flex flex-wrap gap-x-6 gap-y-3 text-sm">
         <NuxtLink
           v-for="link in copy.links"
@@ -299,20 +311,24 @@ usePageSeo({
     </section>
 
     <section
+      id="consulting-contact"
       aria-labelledby="contact-title"
+      tabindex="-1"
       class="rounded-2xl border border-[#d4ef99]/30 bg-[#d4ef99]/[0.04] p-5 sm:p-8"
     >
       <h2 id="contact-title">{{ copy.contactTitle }}</h2>
       <p class="mt-4 max-w-2xl text-white/75">{{ copy.contactText }}</p>
+      <ConsultingContact v-if="isRussian" :max-href="maxHref" />
       <a
-        :href="contactHref"
+        v-else
+        href="https://t.me/casiq"
         class="contact-link mt-6"
         data-analytics-event="messenger_open"
-        :data-analytics-channel="isRussian ? 'max' : 'telegram'"
+        data-analytics-channel="telegram"
         data-analytics-position="consulting_contact"
         >{{ copy.cta }} <span aria-hidden="true">↗</span></a
       >
-      <p class="mt-4 text-sm text-white/60">
+      <p v-if="!isRussian" class="mt-4 text-sm text-white/60">
         {{ copy.emailLabel }}:
         <a
           href="mailto:danre1@bk.ru"
@@ -442,6 +458,17 @@ usePageSeo({
 }
 .contact-link:hover {
   background: rgb(212 239 153 / 0.18);
+}
+.primary-contact {
+  background: #d4ef99;
+  color: #14190d;
+  font-weight: 650;
+}
+.primary-contact:hover {
+  background: #e2f5b8;
+}
+#consulting-contact {
+  scroll-margin-top: 6rem;
 }
 .consulting a:focus-visible {
   outline: 2px solid #d4ef99;

@@ -50,6 +50,9 @@ export class Store {
     return Number(this.db.prepare('INSERT INTO leads(update_id, data, created) VALUES (?, ?, ?)')
       .run(updateId, JSON.stringify(data), Date.now()).lastInsertRowid);
   }
+  findLeadId(updateId) {
+    return this.db.prepare('SELECT id FROM leads WHERE update_id=?').get(updateId)?.id;
+  }
   enqueue(chatId, payload) {
     this.db.prepare('INSERT INTO outbox(chat_id, payload, created) VALUES (?, ?, ?)')
       .run(chatId, JSON.stringify({ ...payload, user_id: chatId }), Date.now());
