@@ -14,11 +14,11 @@ const currentClients = experience.flatMap((period) =>
 const copy = computed(() =>
   isRussian.value
     ? {
-        title: "ИТ-командос для вашего бизнеса | Данил Родин",
+        title: "ИТ-командос🫡 для вашего бизнеса | Данил Родин",
         description:
           "Как один разработчик с AI берёт на себя ИТ-задачи компании. Данил Родин о разработке продуктов, интеграциях и работе с сетью отеля «Бристоль».",
         byline: "Данил Родин · В ИТ с 2015 года",
-        role: "ИТ-командос",
+        role: "ИТ-командос🫡",
         heading: "для вашего бизнеса",
         intro:
           "Сегодня с помощью AI один опытный разработчик может делать то, ради чего раньше собирали команду. Я называю таких разработчиков ИТ‑командосами.",
@@ -40,8 +40,9 @@ const copy = computed(() =>
         experienceLabel: "Все проекты и этапы работы →",
         clientsTitle: "С кем работаю сейчас",
         evidenceTitle: "Как я обновил сеть в «Бристоле» с помощью AI",
-        evidence: [
+        evidenceIntro:
           "В «Бристоле» нужно было заменить центральные коммутаторы. Отключаешь один такой коммутатор — и без сети может остаться весь отель. При этом часть подписей на портах устарела, а на схеме остались соединения, которых давно не было.",
+        evidence: [
           "AI помог мне разобрать данные с оборудования. Я сверил их с тем, как на самом деле подключены кабели в стойках, и записал, в какой порт на новом оборудовании нужно перенести каждый кабель.",
           "Ночью я переносил подключения поэтапно, проверяя связь после каждого шага. Старое оборудование держал наготове на случай отката. У отеля осталась актуальная схема сети. Позже по ней я отделил гостевой Wi-Fi от сети сотрудников.",
         ],
@@ -53,14 +54,17 @@ const copy = computed(() =>
         servicesTitle: "Какие задачи я могу взять на себя",
         services: [
           {
+            icon: "product",
             title: "Запустить продукт",
             text: "Разберусь, как работают ваши сотрудники или клиенты, соберу первую версию сайта или приложения, подключу нужные сервисы и выпущу обновления по отзывам пользователей.",
           },
           {
+            icon: "sync",
             title: "Убрать ручную работу",
             text: "Свяжу сайт, склад и учётную систему. Настрою обмен заказами, ценами и остатками, чтобы сотрудникам не приходилось переносить данные вручную.",
           },
           {
+            icon: "servers",
             title: "Наладить работу ИТ",
             text: "Найду причину сбоев, настрою серверы, сеть, доступы и резервные копии. Если у вас есть разработчики, могу вместе с ними разобрать сложную задачу и передать им решение.",
           },
@@ -79,11 +83,11 @@ const copy = computed(() =>
         emailLabel: "Или напишите на почту",
       }
     : {
-        title: "An IT commando for your business | Danil Rodin",
+        title: "An IT commando🫡 for your business | Danil Rodin",
         description:
           "How one developer uses AI to handle a company's IT needs. Danil Rodin on building products, connecting systems and upgrading a hotel network.",
         byline: "Danil Rodin · In IT since 2015",
-        role: "An IT commando",
+        role: "An IT commando🫡",
         heading: "for your business",
         intro:
           "With AI, an experienced developer can now take on work that used to call for a whole team. I call developers like that IT commandos.",
@@ -105,8 +109,9 @@ const copy = computed(() =>
         experienceLabel: "Explore my work history →",
         clientsTitle: "Current clients",
         evidenceTitle: "How I used AI to upgrade the network at Bristol Spa Hotel",
-        evidence: [
+        evidenceIntro:
           "Bristol Spa Hotel needed new core switches. Disconnecting just one could take the whole hotel offline, and the cable labels didn’t always match the old diagrams.",
+        evidence: [
           "AI helped me interpret the data from the switches. I checked it against the actual cables in the racks and mapped each connection from its old port to its new one.",
           "I moved the connections in stages at night, checking connectivity after each step and keeping the old equipment ready in case I needed to roll back. The hotel now had an accurate network map. I later used it to separate guest Wi-Fi from the staff network.",
         ],
@@ -118,14 +123,17 @@ const copy = computed(() =>
         servicesTitle: "What I can take on",
         services: [
           {
+            icon: "product",
             title: "Launch a product",
             text: "I learn how your staff or customers work, build the first version of your site or app, connect the services it needs and release improvements based on user feedback.",
           },
           {
+            icon: "sync",
             title: "Cut down on manual work",
             text: "I connect your store, warehouse and accounting software so orders, prices and stock levels stay in sync without staff having to retype them.",
           },
           {
+            icon: "servers",
             title: "Keep your IT running",
             text: "I investigate outages and set up servers, networks, access controls and backups. If you have developers, I can work through a tricky issue with them and hand over the solution.",
           },
@@ -183,23 +191,18 @@ usePageSeo({
       </div>
     </header>
 
-    <section aria-labelledby="example-title" class="section">
-      <p class="mb-3 text-sm text-[#d4ef99]">{{ copy.exampleLabel }}</p>
-      <h2 id="example-title">{{ copy.exampleTitle }}</h2>
-      <p v-for="paragraph in copy.example" :key="paragraph" class="mt-4 text-white/75">
-        {{ paragraph }}
-      </p>
-      <p class="mt-6 border-l-2 border-[#d4ef99] pl-5 text-lg text-[#d4ef99]">
-        {{ copy.takeaway }}
-      </p>
-    </section>
-
-    <section aria-labelledby="evidence-title" class="section">
-      <h2 id="evidence-title">{{ copy.evidenceTitle }}</h2>
-      <p v-for="paragraph in copy.evidence" :key="paragraph" class="mt-4 text-white/75">
-        {{ paragraph }}
-      </p>
-      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+    <section aria-labelledby="evidence-title" class="section case">
+      <div class="col-span-full">
+        <h2 id="evidence-title">{{ copy.evidenceTitle }}</h2>
+        <p class="mt-4 text-white/75">{{ copy.evidenceIntro }}</p>
+      </div>
+      <div class="space-y-4">
+        <p v-for="paragraph in copy.evidence" :key="paragraph" class="text-white/75">
+          {{ paragraph }}
+        </p>
+      </div>
+      <ConsultingIllustration scene="network" class="diagram" />
+      <div class="col-span-full flex flex-wrap gap-x-6 gap-y-3 text-sm">
         <NuxtLink
           v-for="link in copy.links"
           :key="link.path"
@@ -208,6 +211,20 @@ usePageSeo({
           >{{ link.label }}</NuxtLink
         >
       </div>
+    </section>
+
+    <section aria-labelledby="example-title" class="section case case-reversed">
+      <div>
+        <p class="mb-3 text-sm text-[#d4ef99]">{{ copy.exampleLabel }}</p>
+        <h2 id="example-title">{{ copy.exampleTitle }}</h2>
+        <p v-for="paragraph in copy.example" :key="paragraph" class="mt-4 text-white/75">
+          {{ paragraph }}
+        </p>
+      </div>
+      <ConsultingIllustration scene="booking" class="diagram" />
+      <p class="col-span-full border-l-2 border-[#d4ef99] pl-5 text-lg text-[#d4ef99]">
+        {{ copy.takeaway }}
+      </p>
     </section>
 
     <section aria-labelledby="story-title" class="section">
@@ -242,7 +259,35 @@ usePageSeo({
         :key="service.title"
         class="mt-6 grid gap-2 sm:grid-cols-[14rem_1fr] sm:gap-6"
       >
-        <h3 class="text-lg text-[#d4ef99]">{{ service.title }}</h3>
+        <h3 class="flex items-start gap-3 text-lg leading-snug text-[#d4ef99]">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            class="shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <g v-if="service.icon === 'product'">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M2 9h20M6 6.5h.1m3 0h.1M6 13h8m-8 3h5" />
+            </g>
+            <path
+              v-else-if="service.icon === 'sync'"
+              d="M3 15v-4a5 5 0 0 1 5-5h12m-4-4 4 4-4 4m5-1v4a5 5 0 0 1-5 5H4m4-4-4 4 4 4"
+            />
+            <g v-else>
+              <rect x="2" y="3" width="20" height="7" rx="2" />
+              <rect x="2" y="14" width="20" height="7" rx="2" />
+              <path d="M6 6.5h.1m3 0h.1m-3.1 11h.1m3 0h.1" />
+            </g>
+          </svg>
+          {{ service.title }}
+        </h3>
         <p class="text-white/75">{{ service.text }}</p>
       </div>
     </section>
@@ -366,6 +411,26 @@ usePageSeo({
   border-top: 1px solid rgb(255 255 255 / 0.1);
   padding-block: 2.5rem;
   scroll-margin-top: 8rem;
+}
+.case {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.diagram {
+  justify-self: center;
+}
+@media (min-width: 768px) {
+  .case {
+    grid-template-columns: 1fr 40%;
+    column-gap: 2rem;
+  }
+  .case-reversed {
+    grid-template-columns: 40% 1fr;
+  }
+  .case-reversed .diagram {
+    order: -1;
+  }
 }
 .contact-link {
   display: inline-flex;
