@@ -34,7 +34,7 @@ function mount(article){
   const layer = canvas.value;
   if (!layer) return null;
   const ctx=layer.getContext('2d');
-  let frames,dead=false,raf=0,platforms=[],spawn,bounds,pos,current=-1,motion=null,started=false,scale=48,face=-1,lastTime=0,nextEncounter=Infinity,enemy=null,shots=[],effects=[],introAt=0,collected=false,resizeTimer=0;const keys=new Set();let manualX=null,lastFire=0,keyboardTarget=null,keyboardScrollTop=0,keyboardUntil=0;
+  let frames,dead=false,raf=0,platforms=[],spawn,bounds,pos,current=-1,motion=null,started=false,scale=48,face=-1,lastTime=0,nextEncounter=Infinity,enemy=null,shots=[],effects=[],introAt=0,collected=false,resizeTimer=0;const keys=new Set();let manualX=null,lastFire=0,keyboardTarget=null,keyboardScrollTop=0,keyboardUntil=0,lastWidth=innerWidth;
   function measure(){
     const a=docRect(article),p=docRect(portrait),b=cta?docRect(cta):docRect(portrait),f=docRect(contact),pad=innerWidth<768?23:37;
     bounds={left:a.left+pad,right:a.right-pad};const {left,right}=bounds,y=docRect(sections[0]).top;
@@ -44,7 +44,15 @@ function mount(article){
     scale=innerWidth<768?40:48;if(current>=0&&!motion){pos={x:manualX===null?platforms[current].x:clamp(manualX,bounds.left,bounds.right),y:platforms[current].y};}
   }
   function size(){const dpr=Math.min(devicePixelRatio||1,2);layer.width=Math.round(innerWidth*dpr);layer.height=Math.round(innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;}
-  function target(){if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)return platforms.length-1;const gate=scrollY+innerHeight*.7+2;let i=0;for(let j=1;j<platforms.length;j++)if(platforms[j].y<=gate)i=j;return i;}
+  function target(){
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)return platforms.length-1;
+    const gate=scrollY+innerHeight*.7+2;
+    let i=motion?.to??Math.max(current,0);
+    // Avoid switching back and forth when the mobile browser chrome changes height.
+    while(i<platforms.length-1&&platforms[i+1].y<=gate-24)i++;
+    while(i>0&&platforms[i].y>gate+24)i--;
+    return i;
+  }
   function clearEncounter(now){if(enemy)nextEncounter=now+random(7000,18500);enemy=null;shots=[];effects=[];}
   function jump(now,to){manualX=null;const end={...platforms[to]};let from={...pos};if(from.y-scrollY<-95||from.y-scrollY>innerHeight+95)from={x:clamp(end.x+(to>current?-100:100),28+scrollX,innerWidth-28+scrollX),y:scrollY-55};motion={type:'jump',from,end,to,start:now,dir:end.x>=from.x?1:-1,duration:clamp(550+Math.abs(end.y-from.y)*.17,650,1250)};clearEncounter(now);}
   function draw(frame,x,y,h,dir=-1,alpha=1){if(!frame)return;const w=frame.width/frame.height*h;ctx.save();ctx.globalAlpha=alpha;ctx.translate(Math.round(x-scrollX),Math.round(y-scrollY));if(dir===1)ctx.scale(-1,1);ctx.drawImage(frame,Math.round(-w/2),Math.round(-h),Math.round(w),Math.round(h));ctx.restore();}
@@ -142,7 +150,7 @@ function mount(article){
       const from=keyboardTarget??motion?.to??Math.max(current,0);
       keyboardTarget=clamp(from+(e.key==='ArrowDown'?1:-1),0,platforms.length-1);
       const bottom=Math.max(0,document.documentElement.scrollHeight-innerHeight);
-      keyboardScrollTop=keyboardTarget===platforms.length-1 ? bottom : clamp(platforms[keyboardTarget].y-innerHeight*.7,0,bottom);
+      keyboardScrollTop=keyboardTarget===platforms.length-1 ? bottom : clamp(platforms[keyboardTarget].y-innerHeight*.7+26,0,bottom);
       keyboardUntil=performance.now()+1600;
       window.scrollTo({top:keyboardScrollTop,behavior:'smooth'});
       request();
@@ -153,7 +161,25 @@ function mount(article){
   };
   const keyup=e=>{if(e.code==='KeyX')keys.delete('KeyX');if(keys.has(e.key)){keys.delete(e.key);if(!inputTarget(e))e.preventDefault();}};const blur=()=>keys.clear();
   addEventListener('keydown',keydown);addEventListener('keyup',keyup);addEventListener('blur',blur);
-  const onScroll=()=>request();const onResize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(dead)return;size();measure();if(motion){current=motion.to;motion=null;pos={...platforms[current]};}clearEncounter(performance.now());request();},75);};
+  const onScroll=()=>request();
+  const onResize=()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{
+      if(dead)return;
+      size();
+      // Address bars changing height should not interrupt a jump or reset combat.
+      if(innerWidth!==lastWidth){
+        lastWidth=innerWidth;
+        measure();
+        if(motion&&pos){
+          const now=performance.now();
+          motion={...motion,from:{...pos},end:{...platforms[motion.to]},start:now,duration:Math.max(200,motion.duration-(now-motion.start))};
+        }
+        clearEncounter(performance.now());
+      }
+      request();
+    },75);
+  };
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onResize,{passive:true});document.addEventListener('visibilitychange',onScroll);let ro;if('ResizeObserver'in window){ro=new ResizeObserver(()=>{if(!dead){measure();request();}});ro.observe(article);}
   Promise.all(Object.entries(ASSETS).map(async([k,v])=>[k,await load(v)])).then(entries=>{if(dead)return;const a=Object.fromEntries(entries);frames={run:RUN.map(b=>cut(a.hero,b,true)),roll:ROLL.map(b=>cut(a.hero,b,true)),idle:cut(a.hero,IDLE,true),fire:cut(a.hero,FIRE,true),r:a.r,bullet:cut(a.red,[53,19,9,10]),portal:[[4,49,28,30],[43,47,31,32],[41,84,33,38]].map(b=>cut(a.red,b)),enemy:ENEMY.map(b=>cut(a.enemy,b)),blueBig:[0,34,68,102].map(x=>cut(a.blue,[x,0,34,33])),blueSmall:[0,34,68,102].map(x=>cut(a.blue,[x,33,34,15]))};size();measure();request();}).catch(e=>{console.warn('IT Commando: could not load sprites',e);destroy();});
   function destroy(){if(dead)return;dead=true;cancelAnimationFrame(raf);clearTimeout(resizeTimer);ro?.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',onResize);removeEventListener('keydown',keydown);removeEventListener('keyup',keyup);removeEventListener('blur',blur);document.removeEventListener('visibilitychange',onScroll);ctx.clearRect(0,0,layer.width,layer.height);}
