@@ -8,10 +8,12 @@ services:
       PORT: 3000
       HOST: 0.0.0.0
       DATABASE_PATH: /app/data/cassiopeia-max.sqlite
+      BLOG_CONTENT_DIR: /app/blog-content
     ports:
       - "127.0.0.1:${HTTP_PORT:-3088}:3000"
     volumes:
       - cassiopeia-data:/app/data
+      - ../../content:/app/blog-content:ro
     read_only: true
     tmpfs:
       - /tmp:size=16m,mode=1777

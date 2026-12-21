@@ -52,6 +52,7 @@ export default defineNuxtConfig({
       siteUrl: "https://danilrodin.ru",
       yandexMetrikaId,
       consultingApi: "https://cassey.danilrodin.ru",
+      blogCommentsApi: "https://cassey.danilrodin.ru",
     },
   },
   app: {

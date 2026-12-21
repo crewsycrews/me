@@ -44,10 +44,25 @@ in the sitemap audit.
 Проверки без сборки и реальных отправок: `npm run test:leads` под Node.js 24.
 Отдельный workflow **Cassiopeia Deploy** запускает деплой бота на `crews-main-msk`
 при push в `master`, если изменились `bots/cassiopeia/**`, `public/lead-attribution.js`,
-`package.json` или сам `.github/workflows/cassiopeia.yml`. Изменение поста не
-перезапускает бота. Деплой обновляет `/opt/me`, собирает и пересоздаёт контейнер
+`package.json`, русские статьи в `content/*.md` или сам
+`.github/workflows/cassiopeia.yml`. Деплой обновляет `/opt/me`, собирает и пересоздаёт контейнер
 с ожиданием `healthy`. Его также можно запустить вручную из `master`.
 Настройка systemd-службы runner описана в инструкции бота, раздел «Автодеплой».
+
+## Комментарии в блоге
+
+Русская и английская версии статьи используют одну ветку. Читатель указывает имя
+или псевдоним, вводит комментарий и отвечает на одноразовый проверочный вопрос.
+Кассеопея хранит комментарий в SQLite и отправляет владельцу текст и команды
+`/approve 12` для публикации и `/reject 12` для отклонения или скрытия записи.
+
+Для включения на сервере перенесите маршруты `/blog/comments` и
+`/blog/comments/captcha` из [Caddyfile](bots/cassiopeia/deploy/Caddyfile) в активную
+конфигурацию Caddy, проверьте её и перезагрузите Caddy. Установите
+`BLOG_COMMENTS_ENABLED=1` в `/opt/me/bots/cassiopeia/.env` перед деплоем бота.
+Уведомления и команды используют существующий `OWNER_USER_ID`. Для другого
+адреса сайта задайте `BLOG_COMMENTS_SITE_ORIGIN`, а для другого адреса API при
+сборке сайта задайте `NUXT_PUBLIC_BLOG_COMMENTS_API`.
 
 ## Публикация в блог и Telegram
 

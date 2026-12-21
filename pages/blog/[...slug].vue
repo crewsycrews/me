@@ -127,6 +127,7 @@ watch(
         loading="lazy"
         class="mx-auto mt-10 h-14 w-auto opacity-70"
       />
+      <BlogComments :key="slug" :slug="slug" />
     </article>
   </div>
 </template>

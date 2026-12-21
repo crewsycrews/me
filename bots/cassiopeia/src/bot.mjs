@@ -81,6 +81,20 @@ function handleMessage(store, update, { ownerUserId }) {
     say('Кассеопея пока настраивается. Приём заявок скоро откроется.');
     return;
   }
+  if (command?.[1] === 'approve' || command?.[1] === 'reject') {
+    if (chatId !== ownerUserId) return;
+    const id = Number(command[2]);
+    if (!/^[1-9]\d*$/.test(command[2] || '') || !Number.isSafeInteger(id)) {
+      say('Укажите номер комментария, например /approve 12 или /reject 12.');
+      return;
+    }
+    const approving = command[1] === 'approve';
+    const changed = store.moderateBlogComment(id, approving ? 'approved' : 'rejected');
+    say(changed
+      ? `Комментарий #${id} ${approving ? 'опубликован' : 'скрыт'}.`
+      : `Статус комментария #${id} не изменился.`);
+    return;
+  }
   if (command?.[1] === 'cancel') {
     store.deleteSession(chatId);
     say('Заполнение отменено. Чтобы начать заново, нажмите /start.');

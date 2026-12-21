@@ -20,6 +20,11 @@ export class Store {
         payload TEXT NOT NULL, created INTEGER NOT NULL, next_attempt INTEGER NOT NULL DEFAULT 0,
         attempts INTEGER NOT NULL DEFAULT 0, sent INTEGER, error_code TEXT);
       CREATE INDEX IF NOT EXISTS outbox_pending ON outbox(sent, next_attempt);
+      CREATE TABLE IF NOT EXISTS blog_comments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL, captcha_id TEXT UNIQUE NOT NULL,
+        name TEXT NOT NULL, body TEXT NOT NULL, created INTEGER NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')));
+      CREATE INDEX IF NOT EXISTS blog_comments_public ON blog_comments(slug, status, id);
     `);
   }
   transaction(fn) {
@@ -52,6 +57,22 @@ export class Store {
   }
   findLeadId(updateId) {
     return this.db.prepare('SELECT id FROM leads WHERE update_id=?').get(updateId)?.id;
+  }
+  addBlogComment(slug, captchaId, name, body) {
+    return Number(this.db.prepare(`INSERT INTO blog_comments(slug, captcha_id, name, body, created)
+      VALUES (?, ?, ?, ?, ?)`).run(slug, captchaId, name, body, Date.now()).lastInsertRowid);
+  }
+  findBlogCommentByCaptcha(captchaId) {
+    return this.db.prepare('SELECT slug, name, body FROM blog_comments WHERE captcha_id=?').get(captchaId);
+  }
+  listBlogComments(slug, before) {
+    return this.db.prepare(`SELECT id, name, body, created AS createdAt FROM blog_comments
+      WHERE slug=? AND status='approved' AND id < ? ORDER BY id DESC LIMIT 21`).all(slug, before);
+  }
+  moderateBlogComment(id, status) {
+    const changed = this.db.prepare(`UPDATE blog_comments SET status=?
+      WHERE id=? AND (status='pending' OR (status='approved' AND ?='rejected'))`).run(status, id, status);
+    return changed.changes > 0;
   }
   enqueue(chatId, payload) {
     this.db.prepare('INSERT INTO outbox(chat_id, payload, created) VALUES (?, ?, ?)')

@@ -36,6 +36,11 @@ async function main() {
       origin: process.env.CONSULTING_SITE_ORIGIN || 'https://danilrodin.ru',
       phone: consultingPhone,
     },
+    blogComments: {
+      enabled: process.env.BLOG_COMMENTS_ENABLED === '1',
+      origin: process.env.BLOG_COMMENTS_SITE_ORIGIN || 'https://danilrodin.ru',
+      contentDir: process.env.BLOG_CONTENT_DIR || new URL('../../../content/', import.meta.url),
+    },
   });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
