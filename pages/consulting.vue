@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import { experience } from "~/data/experience";
-
 definePageMeta({ alias: ["/en/consulting"] });
 
 const { locale, isRussian, localePath } = useSiteLocale();
 const maxHref = "https://max.ru/u/f9LHodD0cOLwjANo6WChcNeE-FRCn1aMkH2eeM5r1KTcNSKjFSgVfz8R1M0";
-const currentClients = experience.flatMap((period) =>
-  period.projects.filter((project) => project.current ?? period.current),
-);
-
 const copy = computed(() =>
   isRussian.value
     ? {
@@ -22,27 +16,16 @@ const copy = computed(() =>
           "Сегодня с помощью AI один опытный разработчик может делать то, ради чего раньше собирали команду. Я называю таких разработчиков ИТ‑командосами.",
         offer:
           "Я один из них. Могу сам разработать ваш сервис, связать его с учётной системой и настроить серверы. А после запуска — поддерживать всё это в рабочем состоянии.",
-        exampleLabel: "Представьте, что у вас парикмахерская",
-        exampleTitle: "Салон закрыт, а запись идёт",
-        example: [
-          "В десять вечера клиент решает записаться на утреннюю стрижку. У мастера есть свободное время, но ответить на звонок уже некому.",
-          "С помощью AI я сам добавлю на сайт форму записи, свяжу её с расписанием мастеров и настрою отправку подтверждений.",
-        ],
-        takeaway:
-          "Клиент сразу получает подтверждение на 10 утра. Мастер видит новую запись в своём расписании.",
-        storyTitle: "Что делает разработчика ИТ‑командосом?",
+        storyTitle: "Опыт, усиленный AI",
         story:
-          "Я начинал с сайтов и системного администрирования. В Umbrella IT руководил командами из 3–6 разработчиков и сам писал код. В Sababuu отвечал за приложение и инфраструктуру.",
-        approach:
-          "Этот опыт помогает мне понять, где искать причину сбоя и как проверить решение. С AI я быстрее разбираюсь в чужом коде, пишу тесты и готовлю документацию. Так у меня хватает времени самому довести задачу до конца.",
+          "Я запускал продукты и руководил командами ещё до появления современных AI-инструментов. Теперь использую AI, чтобы быстрее разбираться в коде, проверять решения и самостоятельно выполнять задачи, для которых раньше требовалась команда.",
         experienceLabel: "Все проекты и этапы работы →",
-        clientsTitle: "С кем работаю сейчас",
         evidenceTitle: "Как я обновил сеть в «Бристоле» с помощью AI",
         evidenceIntro:
-          "В «Бристоле» нужно было заменить центральные коммутаторы. Отключаешь один такой коммутатор — и без сети может остаться весь отель. При этом часть подписей на портах устарела, а на схеме остались соединения, которых давно не было.",
+          "В отеле «Бристоль» нужно было заменить центральные коммутаторы, сохранив работу сети. Схема и подписи портов устарели.",
         evidence: [
-          "AI помог мне разобрать данные с оборудования. Я сверил их с тем, как на самом деле подключены кабели в стойках, и записал, в какой порт на новом оборудовании нужно перенести каждый кабель.",
-          "Ночью я переносил подключения поэтапно, проверяя связь после каждого шага. Старое оборудование держал наготове на случай отката. У отеля осталась актуальная схема сети. Позже по ней я отделил гостевой Wi-Fi от сети сотрудников.",
+          "С помощью AI я разобрал данные оборудования, сверил их с кабелями и составил план переноса подключений.",
+          "Ночью я поэтапно перенёс подключения и проверил связь. Отель получил актуальную схему сети, по которой я позже отделил гостевой Wi-Fi от сети сотрудников.",
         ],
         links: [
           { path: "/blog/2026-09-07-hotel-admin-part-2", label: "Как я менял сеть →" },
@@ -54,17 +37,17 @@ const copy = computed(() =>
           {
             icon: "product",
             title: "Запустить продукт",
-            text: "Разберусь, как работают ваши сотрудники или клиенты, соберу первую версию сайта или приложения, подключу нужные сервисы и выпущу обновления по отзывам пользователей.",
+            text: "Создам сайт или приложение, подключу нужные сервисы и помогу развивать продукт после запуска.",
           },
           {
             icon: "sync",
             title: "Убрать ручную работу",
-            text: "Свяжу сайт, склад и учётную систему. Настрою обмен заказами, ценами и остатками, чтобы сотрудникам не приходилось переносить данные вручную.",
+            text: "Свяжу сайт, склад и учётную систему, чтобы заказы, цены и остатки обновлялись автоматически.",
           },
           {
             icon: "servers",
             title: "Наладить работу ИТ",
-            text: "Найду причину сбоев, настрою серверы, сеть, доступы и резервные копии. Если у вас есть разработчики, могу вместе с ними разобрать сложную задачу и передать им решение.",
+            text: "Разберусь со сбоями, настрою серверы, сеть, доступы и резервные копии. Помогу вашей команде решить сложную задачу.",
           },
         ],
         processTitle: "Как мы будем работать",
@@ -89,27 +72,16 @@ const copy = computed(() =>
           "With AI, an experienced developer can now take on work that used to call for a whole team. I call developers like that IT commandos.",
         offer:
           "I'm one of them. I can build your service from scratch, connect it to your business software and keep it running, right down to the servers.",
-        exampleLabel: "Imagine you run a hair salon",
-        exampleTitle: "Your salon is closed. Can clients still book?",
-        example: [
-          "It’s 10 pm. A client wants a haircut tomorrow morning. Your stylist has an opening, but no one’s there to pick up the phone.",
-          "With AI, I can handle the whole job myself. I’ll add a booking form to your website, connect it to your stylists’ calendars and set up automatic confirmations.",
-        ],
-        takeaway:
-          "The client gets confirmation of a 10 am appointment right away. The booking appears in the stylist’s calendar.",
-        storyTitle: "What makes an IT commando?",
+        storyTitle: "Experience amplified by AI",
         story:
-          "I started out building websites and managing servers. At Umbrella IT, I led teams of three to six developers while writing code myself. At Sababuu, I was responsible for both the app and its infrastructure.",
-        approach:
-          "That experience tells me where to look for the cause of a failure and how to verify the fix. AI speeds up the work of reading unfamiliar code, writing tests and documenting changes. That gives me time to see the whole job through myself.",
+          "I launched products and led teams before modern AI tools appeared. Now I use AI to understand code and verify solutions faster, taking on work that previously required a team.",
         experienceLabel: "Explore my work history →",
-        clientsTitle: "Current clients",
         evidenceTitle: "How I used AI to upgrade the network at Bristol Spa Hotel",
         evidenceIntro:
           "Bristol Spa Hotel needed new core switches. Disconnecting just one could take the whole hotel offline, and the cable labels didn’t always match the old diagrams.",
         evidence: [
-          "AI helped me interpret the data from the switches. I checked it against the actual cables in the racks and mapped each connection from its old port to its new one.",
-          "I moved the connections in stages at night, checking connectivity after each step and keeping the old equipment ready in case I needed to roll back. The hotel now had an accurate network map. I later used it to separate guest Wi-Fi from the staff network.",
+          "AI helped me interpret the switch data. I checked the cables and mapped each connection to its new port.",
+          "I moved the connections in stages overnight and checked connectivity. The hotel received an updated network map, which I later used to separate guest Wi-Fi from the staff network.",
         ],
         links: [
           { path: "/blog/2026-09-07-hotel-admin-part-2", label: "Replacing the switches →" },
@@ -121,17 +93,17 @@ const copy = computed(() =>
           {
             icon: "product",
             title: "Launch a product",
-            text: "I learn how your staff or customers work, build the first version of your site or app, connect the services it needs and release improvements based on user feedback.",
+            text: "I build your website or app, connect the services it needs and help develop it after launch.",
           },
           {
             icon: "sync",
             title: "Cut down on manual work",
-            text: "I connect your store, warehouse and accounting software so orders, prices and stock levels stay in sync without staff having to retype them.",
+            text: "I connect your store, warehouse and accounting software so orders, prices and stock levels stay in sync.",
           },
           {
             icon: "servers",
             title: "Keep your IT running",
-            text: "I investigate outages and set up servers, networks, access controls and backups. If you have developers, I can work through a tricky issue with them and hand over the solution.",
+            text: "I resolve outages, set up servers, networks, access and backups, and help your team with difficult problems.",
           },
         ],
         processTitle: "How we’ll work together",
@@ -223,43 +195,14 @@ usePageSeo({
       </div>
     </section>
 
-    <section aria-labelledby="example-title" class="section case case-reversed">
-      <div>
-        <p class="mb-3 text-sm text-[#d4ef99]">{{ copy.exampleLabel }}</p>
-        <h2 id="example-title">{{ copy.exampleTitle }}</h2>
-        <p v-for="paragraph in copy.example" :key="paragraph" class="mt-4 text-white/75">
-          {{ paragraph }}
-        </p>
-      </div>
-      <ConsultingIllustration scene="booking" class="diagram" />
-      <p class="col-span-full border-l-2 border-[#d4ef99] pl-5 text-lg text-[#d4ef99]">
-        {{ copy.takeaway }}
-      </p>
-    </section>
-
     <section aria-labelledby="story-title" class="section">
       <h2 id="story-title">{{ copy.storyTitle }}</h2>
       <p class="mt-4 text-white/75">{{ copy.story }}</p>
-      <p class="mt-4 text-white/75">{{ copy.approach }}</p>
       <NuxtLink
         :to="localePath('/experience')"
         class="mt-4 inline-block text-sm underline decoration-[#d4ef99]/40 underline-offset-4"
         >{{ copy.experienceLabel }}</NuxtLink
       >
-      <h3 class="mt-7 text-xl">{{ copy.clientsTitle }}</h3>
-      <ul class="mt-4 grid gap-5 sm:grid-cols-2">
-        <li v-for="client in currentClients" :key="client.href" class="border-l border-white/25 pl-4">
-          <a
-            :href="client.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="underline decoration-[#d4ef99]/40 underline-offset-4"
-          >
-            {{ client.name[locale] }} <span aria-hidden="true">↗</span>
-          </a>
-          <p class="mt-2 text-sm text-white/75">{{ client.description[locale] }}</p>
-        </li>
-      </ul>
     </section>
 
     <section id="services" aria-labelledby="services-title" class="section">
@@ -339,6 +282,7 @@ usePageSeo({
         >
       </p>
     </section>
+    <ConsultingCommando />
   </article>
 </template>
 
@@ -422,8 +366,8 @@ usePageSeo({
   text-wrap: balance;
 }
 .section {
-  border-top: 1px solid rgb(255 255 255 / 0.1);
-  padding-block: 2.5rem;
+  border-top: 1px solid rgb(212 239 153 / 0.2);
+  padding-block: 3rem;
   scroll-margin-top: 8rem;
 }
 .case {
@@ -438,12 +382,6 @@ usePageSeo({
   .case {
     grid-template-columns: 1fr 40%;
     column-gap: 2rem;
-  }
-  .case-reversed {
-    grid-template-columns: 40% 1fr;
-  }
-  .case-reversed .diagram {
-    order: -1;
   }
 }
 .contact-link {

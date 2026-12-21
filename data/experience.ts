@@ -2,6 +2,7 @@ type LocalizedText = { ru: string; en: string };
 
 type ExperienceProject = {
   name: LocalizedText;
+  mark?: { image: string };
   description: LocalizedText;
   href?: string;
   period?: LocalizedText;
@@ -29,6 +30,7 @@ export const experience: ExperiencePeriod[] = [
     projects: [
       {
         name: text("Dallari", "Dallari"),
+        mark: { image: "dallari.svg" },
         href: "https://dallari.ru",
         description: text(
           "Продолжаю развивать маркетплейс для независимой продуктовой розницы: работаю над приложением, серверной частью и интеграциями.",
@@ -37,6 +39,7 @@ export const experience: ExperiencePeriod[] = [
       },
       {
         name: text("Спа-отель «Бристоль»", "Bristol Spa Hotel"),
+        mark: { image: "bristol.webp" },
         href: "https://spahotel-bristol.ru",
         description: text(
           "Поддерживаю ИТ-инфраструктуру отеля: серверы, сеть и оборудование. Обновил сервер и корневые коммутаторы, восстановил и задокументировал схему сети.",
@@ -45,6 +48,7 @@ export const experience: ExperiencePeriod[] = [
       },
       {
         name: text("Готов", "Gotov"),
+        mark: { image: "gotov.webp" },
         href: "https://gotov.org",
         period: text("Май 2026 — октябрь 2026", "May 2026 — October 2026"),
         current: false,
@@ -62,6 +66,7 @@ export const experience: ExperiencePeriod[] = [
     projects: [
       {
         name: text("Sababuu", "Sababuu"),
+        mark: { image: "sababuu.svg" },
         description: text(
           "Руководил разработкой дейтинг-приложения для африканского рынка. Перевёл базу на PostgreSQL, настроил Kubernetes и GitOps с автомасштабированием, возглавил переход на полноценное React Native-приложение и внедрил систему рекомендаций на основе RAG.",
           "Led development of a dating app for the African market. Migrated the database to PostgreSQL, set up Kubernetes and GitOps with autoscaling, led the move to a full React Native app and implemented RAG-based recommendations.",
@@ -76,6 +81,7 @@ export const experience: ExperiencePeriod[] = [
     projects: [
       {
         name: text("Dallari — Umbrella IT", "Dallari — Umbrella IT"),
+        mark: { image: "dallari.svg" },
         description: text(
           "Разработал и запустил с нуля маркетплейс для продуктовой розницы. Спроектировал отдельный сервис интеграции с учётной системой, чтобы связать данные маркетплейса и бизнеса.",
           "Built and launched a grocery retail marketplace from scratch. Designed a dedicated integration service connecting marketplace data with the client's accounting system.",
@@ -83,6 +89,7 @@ export const experience: ExperiencePeriod[] = [
       },
       {
         name: text("Rent Responsibly", "Rent Responsibly"),
+        mark: { image: "rent-responsibly.webp" },
         description: text(
           "Разработал и запустил с нуля платформу для сообществ арендодателей в США — community.rentresponsibly.org. Работал над архитектурой и серверной частью сервиса.",
           "Built and launched community.rentresponsibly.org, a platform for US landlord communities, from scratch. Worked on the service's architecture and backend.",
@@ -90,6 +97,7 @@ export const experience: ExperiencePeriod[] = [
       },
       {
         name: text("METRO C&C", "METRO C&C"),
+        mark: { image: "metro.svg" },
         description: text(
           "Работал над e-commerce-решением для METRO в составе команды Umbrella IT: разрабатывал серверные сервисы и интеграционные компоненты.",
           "Worked on an e-commerce solution for METRO as part of the Umbrella IT team, developing backend services and integration components.",
@@ -104,6 +112,7 @@ export const experience: ExperiencePeriod[] = [
     projects: [
       {
         name: text("Домиленд", "Domiland"),
+        mark: { image: "domiland.svg" },
         description: text(
           "Развивал платформу сервисов для жилых домов. Интегрировал Ujin для управления устройствами умного дома, перенёс хранение файлов из локального хранилища на сервере в S3 Object Storage и улучшил обработку типизированных запросов в Phalcon.",
           "Developed a residential services platform. Integrated Ujin for smart home device management, migrated file storage from local storage on the server to S3 Object Storage and improved typed request handling in Phalcon.",
@@ -118,6 +127,7 @@ export const experience: ExperiencePeriod[] = [
     projects: [
       {
         name: text("9GAG", "9GAG"),
+        mark: { image: "9gag.png" },
         description: text(
           "Участвовал в разработке международного высоконагруженного продукта: добавлял новые функции, исправлял ошибки и работал над стабильностью приложения.",
           "Contributed to an international high-traffic product, adding features, fixing bugs and working on application stability.",
@@ -125,6 +135,7 @@ export const experience: ExperiencePeriod[] = [
       },
       {
         name: text("Home Credit Insurance Kids", "Home Credit Insurance Kids"),
+        mark: { image: "home-credit-insurance-kids.webp" },
         description: text(
           "Спроектировал REST API по спецификации JSON:API для страхового продукта. Работал над серверной частью и взаимодействием приложения с API.",
           "Designed a REST API following the JSON:API specification for an insurance product. Worked on the backend and the application's API integration.",
@@ -132,6 +143,7 @@ export const experience: ExperiencePeriod[] = [
       },
       {
         name: text("Iristel", "Iristel"),
+        mark: { image: "iristel.webp" },
         description: text(
           "Работал над iristel.com: разрабатывал пользовательские функции, участвовал в тестировании и исправлении ошибок.",
           "Worked on iristel.com, developing user-facing features, testing and fixing bugs.",
@@ -146,6 +158,7 @@ export const experience: ExperiencePeriod[] = [
     projects: [
       {
         name: text("Пкаско", "PKASKO"),
+        mark: { image: "pkasko.webp" },
         description: text(
           "Разрабатывал агрегатор ОСАГО и КАСКО: административную часть, расчёт страховых премий и интеграции со страховыми компаниями. Оптимизировал расчёты, сократив время ответа примерно на 20–30%.",
           "Developed a car insurance aggregator: its administration interface, premium calculations and insurer integrations. Optimised calculations, reducing response times by approximately 20–30%.",
@@ -160,6 +173,7 @@ export const experience: ExperiencePeriod[] = [
     projects: [
       {
         name: text("Группа компаний «РУСТ»", "RUST Group"),
+        mark: { image: "roost.svg" },
         description: text(
           "Поддерживал более 200 пользователей, ввёл в домен свыше 150 компьютеров, обслуживал серверы и сеть. Создал корпоративный портал с авторизацией через Active Directory и единым справочником сотрудников.",
           "Supported over 200 users, joined more than 150 computers to the domain and maintained servers and networking. Built an intranet portal with Active Directory sign-in and a shared employee directory.",

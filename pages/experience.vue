@@ -72,7 +72,17 @@ usePageSeo({
               <p class="text-xs leading-relaxed text-white/60 sm:text-sm">
                 {{ project.period[locale] }}
               </p>
-              <h2 class="mt-3 text-xl leading-tight sm:text-2xl">
+              <h2 class="mt-3 flex items-center gap-3 text-xl leading-tight sm:text-2xl">
+                <span v-if="project.mark" class="project-mark" aria-hidden="true">
+                  <img
+                    :src="`/assets/images/projects/${project.mark.image}`"
+                    alt=""
+                    width="48"
+                    height="32"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
                 <a v-if="project.href" :href="project.href" target="_blank" rel="noopener noreferrer" class="project-link">
                   {{ project.name[locale] }} <span aria-hidden="true">↗</span>
                 </a>
@@ -187,6 +197,19 @@ usePageSeo({
 }
 .timeline-row-current .project-card {
   border-color: rgb(212 239 153 / 0.25);
+}
+.project-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 2rem;
+}
+.project-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .project-link:hover {
   text-decoration: underline;

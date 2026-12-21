@@ -114,6 +114,15 @@ async function callPhone() {
     <section class="mt-5" aria-labelledby="consulting-contact-options">
       <h3 id="consulting-contact-options" class="mb-2">Связаться со мной:</h3>
       <div class="contact-options">
+        <a
+          :href="maxHref"
+          class="contact-icon"
+          aria-label="Написать в MAX"
+          title="Написать в MAX"
+          data-analytics-event="messenger_open"
+          data-analytics-channel="max"
+          data-analytics-position="consulting_contact"
+        ><img src="/assets/images/max-logo.svg" width="26" height="26" alt="" /></a>
         <button
           type="button"
           class="contact-icon"
@@ -127,15 +136,6 @@ async function callPhone() {
             <path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 2.1l-1.3 1.3a14 14 0 0 0 4.9 4.9l1.3-1.3a2 2 0 0 1 2.1-.6l2.8.5a2 2 0 0 1 1.7 2Z" />
           </svg>
         </button>
-        <a
-          :href="maxHref"
-          class="contact-icon"
-          aria-label="Написать в MAX"
-          title="Написать в MAX"
-          data-analytics-event="messenger_open"
-          data-analytics-channel="max"
-          data-analytics-position="consulting_contact"
-        ><img src="/assets/images/max-logo.svg" width="26" height="26" alt="" /></a>
         <a
           href="mailto:danre1@bk.ru"
           class="contact-icon"
