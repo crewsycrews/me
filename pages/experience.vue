@@ -4,7 +4,7 @@ import { experience } from "~/data/experience";
 definePageMeta({ alias: ["/en/experience"] });
 
 const { locale, isRussian } = useSiteLocale();
-const heading = isRussian.value ? "Опыт" : "Experience";
+const heading = isRussian.value ? "Проекты" : "Projects";
 
 // Keep alternation continuous across years, including years with several clients.
 const periods = computed(() => {
@@ -23,8 +23,8 @@ const periods = computed(() => {
 usePageSeo({
   title: `${heading} | ${isRussian.value ? "Данил Родин" : "Danil Rodin"}`,
   description: isRussian.value
-    ? "Опыт Данила Родина: проекты, разработка продуктов, руководство командами и системное администрирование. От первых сайтов до Sababuu и работы с текущими клиентами."
-    : "Danil Rodin's experience: software projects, team leadership and system administration. From early websites to Sababuu and current client work.",
+    ? "Проекты Данила Родина в разработке продуктов, руководстве командами и системном администрировании. От первых сайтов до Sababuu и работы с текущими клиентами."
+    : "Danil Rodin's projects across product development, team leadership and system administration. From early websites to Sababuu and current client work.",
   locale: locale.value,
   path: "/experience",
   breadcrumbs: [
@@ -38,7 +38,7 @@ usePageSeo({
   <article class="experience mx-auto w-full max-w-5xl px-3 pb-16 text-left sm:px-6">
     <header class="mx-auto max-w-2xl pb-10 pt-5 text-center sm:pb-14 sm:pt-8">
       <p class="text-sm text-[#d4ef99]">{{ isRussian ? "Данил Родин / Профессиональный путь" : "Danil Rodin / Career journey" }}</p>
-      <h1 class="mt-3 text-4xl sm:text-5xl">{{ isRussian ? "Опыт" : "Experience" }}</h1>
+      <h1 class="mt-3 text-4xl sm:text-5xl">{{ heading }}</h1>
       <p class="mt-5 text-base leading-relaxed text-white/65 sm:text-lg">
         {{ isRussian
           ? "От первых сайтов и серверов до продуктов и команд. Проекты, над которыми я работал, и то, что помог им сделать."
@@ -54,7 +54,7 @@ usePageSeo({
       </div>
     </header>
 
-    <ol class="timeline" :aria-label="isRussian ? 'Опыт работы от нового к старому' : 'Work experience, newest first'">
+    <ol class="timeline" :aria-label="isRussian ? 'Проекты от новых к старым' : 'Projects, newest first'">
       <li v-for="period in periods" :key="period.year" class="timeline-period">
         <header class="period-heading">
           <h2 class="year" :class="{ 'year-current': period.current }">
