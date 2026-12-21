@@ -59,7 +59,7 @@ function mount(article){
   function center(frame,x,y,h,alpha=1){draw(frame,x,y+h/2,h,-1,alpha);}
   function drawControls(now){
     const elapsed=now-introAt;
-    if(!introAt||elapsed>9000||current>0)return;
+    if(!introAt||elapsed>9000||current>0||matchMedia('(hover: none) and (pointer: coarse)').matches)return;
     const alpha=clamp((9000-elapsed)/1200,0,1);
     const x=clamp(pos.x-scrollX,105,innerWidth-105),y=pos.y-scrollY-scale-24;
     ctx.save();ctx.globalAlpha=alpha;ctx.font='12px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
