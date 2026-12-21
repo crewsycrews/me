@@ -5,8 +5,9 @@ definePageMeta({ alias: ["/en/experience"] });
 
 const { locale, isRussian } = useSiteLocale();
 const heading = isRussian.value ? "Проекты" : "Projects";
+const timelineYears = new Set([2026, 2025, 2020, 2015]);
 
-// Keep alternation continuous across years, including years with several clients.
+// Keep alternation continuous across all projects.
 const periods = computed(() => {
   let projectIndex = 0;
   return experience.map((period) => ({
@@ -56,13 +57,9 @@ usePageSeo({
 
     <ol class="timeline" :aria-label="isRussian ? 'Проекты от новых к старым' : 'Projects, newest first'">
       <li v-for="period in periods" :key="period.year" class="timeline-period">
-        <header class="period-heading">
-          <h2 class="year" :class="{ 'year-current': period.current }">
-            <time :datetime="String(period.year)">{{ period.year }}</time>
-          </h2>
-          <p v-if="period.note" class="period-note">{{ period.note[locale] }}</p>
-        </header>
-
+        <div v-if="period.current" class="timeline-marker timeline-marker-start">
+          <span class="marker-label marker-current">{{ isRussian ? "Сейчас" : "Now" }}</span>
+        </div>
         <ol class="project-list">
           <li
             v-for="(project, index) in period.projects"
@@ -72,21 +69,26 @@ usePageSeo({
           >
             <span class="timeline-dot" aria-hidden="true" />
             <article class="project-card">
-              <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs leading-relaxed text-white/60 sm:text-sm">
-                <span>{{ project.period[locale] }}</span>
-                <span v-if="project.current" class="current-badge">{{ isRussian ? "Сейчас" : "Now" }}</span>
+              <p class="text-xs leading-relaxed text-white/60 sm:text-sm">
+                {{ project.period[locale] }}
               </p>
-              <h3 class="mt-3 text-xl leading-tight sm:text-2xl">
+              <h2 class="mt-3 text-xl leading-tight sm:text-2xl">
                 <a v-if="project.href" :href="project.href" target="_blank" rel="noopener noreferrer" class="project-link">
                   {{ project.name[locale] }} <span aria-hidden="true">↗</span>
                 </a>
                 <span v-else>{{ project.name[locale] }}</span>
-              </h3>
+              </h2>
               <p class="mt-2 text-sm leading-relaxed text-[#d4ef99]/80">{{ period.role[locale] }}</p>
               <p class="mt-4 text-base leading-relaxed text-white/75">{{ project.description[locale] }}</p>
             </article>
           </li>
         </ol>
+
+        <div v-if="timelineYears.has(period.year)" class="timeline-marker">
+          <time class="marker-label" :class="{ 'marker-current': period.current }" :datetime="String(period.year)">
+            {{ period.year }}
+          </time>
+        </div>
       </li>
     </ol>
   </article>
@@ -117,21 +119,22 @@ usePageSeo({
   position: absolute;
   z-index: -1;
   top: 1.5rem;
-  bottom: 0;
+  bottom: 1.25rem;
   left: var(--axis);
   width: 1px;
   background: linear-gradient(to bottom, #d4ef99, rgb(212 239 153 / 0.25) 18%, rgb(255 255 255 / 0.15) 92%, transparent);
   content: "";
 }
-.timeline-period + .timeline-period {
-  margin-top: 2rem;
+.timeline-marker {
+  padding: 0.5rem 0 2rem;
 }
-.period-heading {
-  position: relative;
-  margin-bottom: 1.75rem;
-  padding-left: 2.25rem;
+.timeline-marker-start {
+  padding: 0 0 1.75rem;
 }
-.year {
+.timeline-period:last-child .timeline-marker {
+  padding-bottom: 0;
+}
+.marker-label {
   display: inline-block;
   border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: 999px;
@@ -141,18 +144,8 @@ usePageSeo({
   font-size: 1.25rem;
   line-height: 1.4;
 }
-.year-current {
+.marker-current {
   border-color: rgb(212 239 153 / 0.5);
-}
-.period-note {
-  position: relative;
-  margin: 0.75rem auto 0;
-  max-width: 34rem;
-  background: #0f0f0f;
-  padding-block: 0.5rem;
-  color: rgb(255 255 255 / 0.6);
-  font-size: 0.875rem;
-  line-height: 1.6;
 }
 .timeline-row {
   position: relative;
@@ -195,13 +188,6 @@ usePageSeo({
 .timeline-row-current .project-card {
   border-color: rgb(212 239 153 / 0.25);
 }
-.current-badge {
-  border-radius: 999px;
-  background: rgb(212 239 153 / 0.1);
-  padding: 0.15rem 0.5rem;
-  color: #d4ef99;
-  font-size: 0.75rem;
-}
 .project-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -215,12 +201,8 @@ usePageSeo({
   .timeline {
     --axis: 50%;
   }
-  .period-heading {
-    padding-left: 0;
+  .timeline-marker {
     text-align: center;
-  }
-  .period-note {
-    padding: 0.75rem 1rem;
   }
   .timeline-row {
     display: grid;

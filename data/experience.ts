@@ -12,7 +12,6 @@ type ExperiencePeriod = {
   year: number;
   period: LocalizedText;
   role: LocalizedText;
-  note?: LocalizedText;
   current?: boolean;
   projects: ExperienceProject[];
 };
@@ -26,7 +25,6 @@ export const experience: ExperiencePeriod[] = [
     year: 2026,
     period: text("Май 2026 — сейчас", "May 2026 — present"),
     role: text("Работа с клиентами", "Client work"),
-    note: text("Сейчас работаю параллельно с двумя клиентами.", "Currently working with two clients in parallel."),
     current: true,
     projects: [
       {
@@ -74,14 +72,10 @@ export const experience: ExperiencePeriod[] = [
   {
     year: 2021,
     period: text("Ноябрь 2021 — январь 2025", "November 2021 — January 2025"),
-    role: text("Umbrella IT · Senior → Team Lead", "Umbrella IT · Senior → Team Lead"),
-    note: text(
-      "С марта 2022 — тимлид. Руководил командами из 3–6 разработчиков, проектировал архитектуру и помогал инженерам расти. Проекты ниже относятся к этому периоду работы в Umbrella IT.",
-      "Team lead from March 2022. Led teams of 3–6 developers, designed architecture and mentored engineers. The projects below belong to this period at Umbrella IT.",
-    ),
+    role: text("Umbrella IT · Team Lead", "Umbrella IT · Team Lead"),
     projects: [
       {
-        name: text("Dallari", "Dallari"),
+        name: text("Dallari — Umbrella IT", "Dallari — Umbrella IT"),
         description: text(
           "Разработал и запустил с нуля маркетплейс для продуктовой розницы. Спроектировал отдельный сервис интеграции с учётной системой, чтобы связать данные маркетплейса и бизнеса.",
           "Built and launched a grocery retail marketplace from scratch. Designed a dedicated integration service connecting marketplace data with the client's accounting system.",
@@ -121,7 +115,6 @@ export const experience: ExperiencePeriod[] = [
     year: 2019,
     period: text("Апрель 2019 — декабрь 2020", "April 2019 — December 2020"),
     role: text("Umbrella IT · Fullstack-разработчик", "Umbrella IT · Fullstack Developer"),
-    note: text("Проекты этого периода в Umbrella IT.", "Projects from this period at Umbrella IT."),
     projects: [
       {
         name: text("9GAG", "9GAG"),
