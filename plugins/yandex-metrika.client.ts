@@ -1,12 +1,11 @@
 type YandexMetrika = {
-  (counterId: number, method: "init" | "hit", ...args: unknown[]): void;
+  (counterId: number, method: "init" | "hit" | "reachGoal", ...args: unknown[]): void;
   a?: unknown[][];
   l?: number;
 };
 
 type AnalyticsWindow = Window & {
   ym?: YandexMetrika;
-  dataLayer?: Record<string, unknown>[];
 };
 
 function appendScript(src: string) {
@@ -29,10 +28,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     previousUrl = window.location.href;
 
     // Do not download tags or queue visitor events before consent.
-    analytics.dataLayer = analytics.dataLayer || [];
-    analytics.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-    appendScript("https://www.googletagmanager.com/gtm.js?id=GTM-5S5ZGMPF");
-    appendScript("/analytics-events.js");
+
 
     const ym: YandexMetrika = (...args) => { (ym.a ||= []).push(args); };
     ym.l = Date.now();
@@ -42,9 +38,10 @@ export default defineNuxtPlugin((nuxtApp) => {
       clickmap: true,
       trackLinks: true,
       accurateTrackBounce: true,
-      webvisor: true,
+      webvisor: false,
     });
     analytics.ym(yandexMetrikaId, "hit", previousUrl);
+    appendScript("/analytics-events.js");
     appendScript("https://mc.yandex.ru/metrika/tag.js");
   }, { immediate: true, flush: "sync" });
 

@@ -23,7 +23,10 @@ test('consulting form saves and queues once, and phone is returned only by the r
   assert.equal(preflight.status, 204);
   assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
 
-  const lead = { requestId: randomUUID(), replyTo: 'test@example.org', task: 'Тестовая задача' };
+  const lead = { requestId: randomUUID(), replyTo: 'test@example.org', task: 'Тестовая задача', consent: true, consentVersion: '2026-12-22' };
+  assert.equal((await post('lead', { ...lead, consent: false })).status, 400);
+  assert.equal((await post('lead', { ...lead, consentVersion: 'outdated' })).status, 400);
+  assert.equal((await post('lead', { ...lead, consent: undefined })).status, 400);
   assert.equal((await post('lead', lead, 'https://example.org')).status, 403);
   assert.equal((await post('lead', { ...lead, task: ' '.repeat(3) })).status, 400);
   assert.equal((await post('lead', { ...lead, task: 'a'.repeat(17000) })).status, 413);
@@ -37,6 +40,10 @@ test('consulting form saves and queues once, and phone is returned only by the r
   assert.deepEqual(await (await post('lead', lead)).json(), { accepted: true });
   assert.equal((await post('lead', lead)).status, 202);
   assert.equal(store.backlog().count, 1);
+  const saved = JSON.parse(store.db.prepare('SELECT data FROM leads').get().data);
+  assert.equal(saved.consent.version, '2026-12-22');
+  assert.equal(saved.consent.purpose, 'consulting');
+  assert.ok(Math.abs(Date.now() - new Date(saved.consent.acceptedAt).getTime()) < 5000);
 
   const calls = [];
   await deliverPending(store, async (...args) => { calls.push(args); });

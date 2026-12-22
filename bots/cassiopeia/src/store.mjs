@@ -1,11 +1,15 @@
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes } from 'node:crypto';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, chmodSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 export class Store {
   constructor(path = ':memory:') {
-    if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+    if (path !== ':memory:') {
+      mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+      chmodSync(dirname(path), 0o700);
+      if (existsSync(path)) chmodSync(path, 0o600);
+    }
     this.db = new DatabaseSync(path);
     this.db.exec(`
       PRAGMA journal_mode=WAL;
@@ -26,6 +30,10 @@ export class Store {
         status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')));
       CREATE INDEX IF NOT EXISTS blog_comments_public ON blog_comments(slug, status, id);
     `);
+    const columns = this.db.prepare('PRAGMA table_info(blog_comments)').all();
+    if (!columns.some(column => column.name === 'consent_version')) this.db.exec('ALTER TABLE blog_comments ADD COLUMN consent_version TEXT');
+    if (!columns.some(column => column.name === 'consent_at')) this.db.exec('ALTER TABLE blog_comments ADD COLUMN consent_at INTEGER');
+    if (path !== ':memory:') for (const file of [path, path + '-wal', path + '-shm']) if (existsSync(file)) chmodSync(file, 0o600);
   }
   transaction(fn) {
     this.db.exec('BEGIN IMMEDIATE');
@@ -58,20 +66,22 @@ export class Store {
   findLeadId(updateId) {
     return this.db.prepare('SELECT id FROM leads WHERE update_id=?').get(updateId)?.id;
   }
-  addBlogComment(slug, captchaId, name, body) {
-    return Number(this.db.prepare(`INSERT INTO blog_comments(slug, captcha_id, name, body, created)
-      VALUES (?, ?, ?, ?, ?)`).run(slug, captchaId, name, body, Date.now()).lastInsertRowid);
+  addBlogComment(slug, captchaId, name, body, consentVersion) {
+    const now = Date.now();
+    return Number(this.db.prepare(`INSERT INTO blog_comments(slug, captcha_id, name, body, created, consent_version, consent_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?)`).run(slug, captchaId, name, body, now, consentVersion, now).lastInsertRowid);
   }
   findBlogCommentByCaptcha(captchaId) {
     return this.db.prepare('SELECT slug, name, body FROM blog_comments WHERE captcha_id=?').get(captchaId);
   }
   listBlogComments(slug, before) {
-    return this.db.prepare(`SELECT id, name, body, created AS createdAt FROM blog_comments
-      WHERE slug=? AND status='approved' AND id < ? ORDER BY id DESC LIMIT 21`).all(slug, before);
+    return this.db.prepare(`SELECT id, 'Гость' AS name, body, created AS createdAt FROM blog_comments
+      WHERE slug=? AND status='approved' AND consent_version IS NOT NULL AND consent_at IS NOT NULL AND id < ? ORDER BY id DESC LIMIT 21`).all(slug, before);
   }
   moderateBlogComment(id, status) {
     const changed = this.db.prepare(`UPDATE blog_comments SET status=?
-      WHERE id=? AND (status='pending' OR (status='approved' AND ?='rejected'))`).run(status, id, status);
+      WHERE id=? AND (status='pending' OR (status='approved' AND ?='rejected'))
+      AND (?='rejected' OR (consent_version IS NOT NULL AND consent_at IS NOT NULL))`).run(status, id, status, status);
     return changed.changes > 0;
   }
   enqueue(chatId, payload) {

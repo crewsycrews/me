@@ -1,6 +1,6 @@
 import { toStaticSitePath } from "#shared/utils/site-path";
 
-const staticRoutes = ["/", "/about", "/consulting", "/experience", "/projects", "/blog"].flatMap((path) => [
+const staticRoutes = ["/", "/about", "/consulting", "/experience", "/projects", "/blog", "/privacy", "/consent"].flatMap((path) => [
   path,
   path === "/" ? "/en" : `/en${path}`,
 ]);

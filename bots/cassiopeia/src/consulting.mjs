@@ -1,4 +1,5 @@
 import { limitPerMinute } from './rate-limit.mjs';
+import { acceptedConsent, consentVersion } from './consent.mjs';
 
 export function createConsultingHandler({ store, ownerUserId, enabled, phone, origin = 'https://danilrodin.ru' }) {
   const limitLead = limitPerMinute(12);
@@ -44,6 +45,7 @@ export function createConsultingHandler({ store, ownerUserId, enabled, phone, or
     }
     if (revealPhone) return reply(200, { phone });
 
+    if (!acceptedConsent(data)) return reply(400, { error: 'consent' });
     const { requestId, replyTo, task } = data ?? {};
     const contact = typeof replyTo === 'string' ? replyTo.trim() : '';
     const request = typeof task === 'string' ? task.trim() : '';
@@ -56,7 +58,7 @@ export function createConsultingHandler({ store, ownerUserId, enabled, phone, or
       store.transaction(() => {
         const key = `consulting:${requestId}`;
         if (store.findLeadId(key)) return;
-        const id = store.addLead(key, { contact, request, attribution: { source: 'consulting_form', page: '/consulting' } });
+        const id = store.addLead(key, { contact, request, consent: { version: consentVersion, acceptedAt: new Date().toISOString(), purpose: 'consulting' }, attribution: { source: 'consulting_form', page: '/consulting' } });
         store.enqueue(ownerUserId, { text: `Заявка #${id} с danilrodin.ru/consulting\n\nКуда ответить: ${contact}\n\nЗадача:\n${request}` });
       });
       return reply(202, { accepted: true });

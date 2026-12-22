@@ -3,6 +3,7 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { limitPerMinute } from './rate-limit.mjs';
+import { acceptedConsent, consentVersion } from './consent.mjs';
 
 const captchaLifetime = 10 * 60_000;
 
@@ -84,15 +85,18 @@ export function createBlogCommentsHandler({ store, ownerUserId, enabled, content
         return;
       }
 
-      const name = typeof data?.name === 'string' ? data.name.trim() : '';
+      if (!acceptedConsent(data)) return reply(400, { error: 'consent' });
+      const name = 'Гость';
       const body = typeof data?.body === 'string' ? data.body.trim() : '';
       const { captchaId, answer } = data ?? {};
-      if (!name || name.length > 60 || /[\r\n]/.test(name) || !body || body.length > 2000 ||
+      if (!body || body.length > 2000 ||
           typeof captchaId !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(captchaId) ||
           typeof answer !== 'string' || !/^\d{1,2}$/.test(answer)) {
         return reply(400, { error: 'fields' });
       }
 
+      // Obvious emails and phone numbers are not suitable for public comments.
+      if (/[\w.+-]+@[\w.-]+\.[a-zа-я]{2,}/iu.test(body) || /(?:\+\d|\b[78]\s*\(?\d{3}\)?)[\d()\s-]{8,}/.test(body)) return reply(400, { error: 'identifying' });
       const saved = store.findBlogCommentByCaptcha(captchaId);
       if (saved?.slug === slug && saved.name === name && saved.body === body) return reply(202, { accepted: true });
       const challenge = challenges.get(captchaId);
@@ -105,9 +109,9 @@ export function createBlogCommentsHandler({ store, ownerUserId, enabled, content
       }
 
       store.transaction(() => {
-        const id = store.addBlogComment(slug, captchaId, name, body);
+        const id = store.addBlogComment(slug, captchaId, name, body, consentVersion);
         store.enqueue(ownerUserId, {
-          text: `Комментарий #${id} на модерации\n${origin}/blog/${slug}/\n\n${name}\n\n${body}\n\n/approve ${id} — опубликовать\n/reject ${id} — отклонить или скрыть`,
+          text: `Комментарий #${id} на модерации\n${origin}/blog/${slug}/\n\n${name}\n\n${body}\n\nПроверьте текст: не публикуйте имена, контакты, адреса и другие идентифицирующие данные.\n/approve ${id} — опубликовать только обезличенный текст\n/reject ${id} — отклонить или скрыть`,
         });
       });
       challenges.delete(captchaId);

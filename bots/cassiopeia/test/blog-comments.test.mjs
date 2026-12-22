@@ -43,7 +43,7 @@ test('blog comments require a fresh CAPTCHA and stay private until the owner app
   assert.equal((await fetch(`${base}?slug=unknown-post`)).status, 404);
   assert.deepEqual(await list(), []);
 
-  const fields = { name: 'Читатель', body: '<b>Обычный текст</b>' };
+  const fields = { name: 'Имя не сохраняется', body: '<b>Обычный текст</b>', consent: true, consentVersion: '2026-12-22' };
   const first = { ...fields, ...await challenge() };
   assert.equal((await post(first, endpoint, 'https://example.org')).status, 403);
   assert.equal((await post({ ...first, answer: '0' })).status, 422);
@@ -51,6 +51,9 @@ test('blog comments require a fresh CAPTCHA and stay private until the owner app
   const valid = { ...fields, ...await challenge() };
   assert.equal((await post(valid, `${base}?slug=2025-09-11-mysql-to-pg`)).status, 422);
   assert.equal((await post({ ...valid, body: 'a'.repeat(17_000) })).status, 413);
+  assert.equal((await post({ ...valid, consent: false })).status, 400);
+  assert.equal((await post({ ...valid, body: 'Email fake@example.org' })).status, 400);
+  assert.equal((await post({ ...valid, body: 'Телефон +7 999 123 45 67' })).status, 400);
   assert.equal((await post(valid)).status, 202);
   assert.equal((await post(valid)).status, 202);
   assert.equal((await post({ ...valid, body: 'Another comment' })).status, 422);
@@ -66,7 +69,11 @@ test('blog comments require a fresh CAPTCHA and stay private until the owner app
   const [visible] = await list();
   assert.deepEqual(Object.keys(visible).sort(), ['body', 'createdAt', 'id', 'name']);
   assert.equal(visible.body, fields.body);
-  assert.equal(visible.name, fields.name);
+  assert.equal(visible.name, 'Гость');
+  const saved = store.db.prepare('SELECT consent_version,consent_at,name FROM blog_comments WHERE id=1').get();
+  assert.equal(saved.name, 'Гость');
+  assert.equal(saved.consent_version, '2026-12-22');
+  assert.ok(Math.abs(Date.now() - saved.consent_at) < 5000);
   moderate('owner-reject', ownerUserId, '/reject 1');
   assert.deepEqual(await list(), []);
 
@@ -75,4 +82,7 @@ test('blog comments require a fresh CAPTCHA and stay private until the owner app
   moderate('reject-pending', ownerUserId, '/reject 2');
   moderate('approve-rejected', ownerUserId, '/approve 2');
   assert.deepEqual(await list(), []);
+  store.db.prepare("INSERT INTO blog_comments(slug,captcha_id,name,body,created,status) VALUES (?, ?, ?, ?, ?, 'approved')").run(slug,'legacy','Legacy synthetic name','Old comment',Date.now());
+  assert.deepEqual(await list(), []);
+  assert.equal(store.db.prepare('SELECT count(*) AS n FROM blog_comments').get().n,3);
 });

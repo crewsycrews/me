@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { analyticsConsentKey, type AnalyticsConsent } from "~/composables/useAnalyticsConsent";
-const { isRussian } = useSiteLocale();
+const { isRussian, localePath } = useSiteLocale();
 const consent = useAnalyticsConsent();
 const ready = ref(false);
 const open = ref(false);
 
 onMounted(() => {
   try {
-    const saved = localStorage.getItem(analyticsConsentKey);
-    if (saved === "accepted" || saved === "declined") consent.value = saved;
+    const saved = JSON.parse(localStorage.getItem(analyticsConsentKey) || "null");
+    if (saved && Date.now() - saved.at < 180 * 86400000 && (saved.choice === "accepted" || saved.choice === "declined")) consent.value = saved.choice;
+    else localStorage.removeItem(analyticsConsentKey);
+    localStorage.removeItem("site-analytics-consent-v1");
   } catch {
     // The site remains usable when browser storage is unavailable.
   }
@@ -19,7 +21,7 @@ onMounted(() => {
 function choose(value: AnalyticsConsent) {
   const revoke = consent.value === "accepted" && value === "declined";
   try {
-    localStorage.setItem(analyticsConsentKey, value);
+    localStorage.setItem(analyticsConsentKey, JSON.stringify({ choice: value, at: Date.now() }));
   } catch {
     // The choice can still be applied to this visit.
   }
@@ -48,13 +50,12 @@ function choose(value: AnalyticsConsent) {
           {{ isRussian ? "Cookies и аналитика" : "Cookies and analytics" }}
         </h2>
         <p>{{ isRussian
-          ? "Разрешить необязательные cookies и анализ посещений с помощью Яндекс.Метрики (в том числе Вебвизора) и Google Tag Manager?"
-          : "Allow optional cookies and visit analytics using Yandex Metrica (including session recordings) and Google Tag Manager?"
+          ? "Разрешить необязательные cookies и сбор статистики посещений Яндекс.Метрикой?"
+          : "Allow optional cookies and visit statistics using Yandex Metrica?"
         }}</p>
         <p class="mt-1 text-xs text-white/70">
-          {{ isRussian ? "Политики сервисов:" : "Service policies:" }}
+          <NuxtLink :to="localePath('/privacy')" class="text-[#d4ef99] underline">{{ isRussian ? "Политика обработки данных" : "Personal data policy" }}</NuxtLink> ·
           <a href="https://yandex.ru/legal/confidential/ru/" class="text-[#d4ef99] underline" target="_blank" rel="noopener noreferrer">{{ isRussian ? "Яндекс" : "Yandex" }}</a>
-          · <a href="https://policies.google.com/privacy" class="text-[#d4ef99] underline" target="_blank" rel="noopener noreferrer">Google</a>
           · {{ isRussian ? "Выбор можно изменить внизу сайта." : "Change your choice in the footer." }}
         </p>
         <div class="mt-3 flex flex-wrap gap-2">

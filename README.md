@@ -308,9 +308,9 @@ request new material at least weekly, and consider publications from the last
 Keep using `/sitemap.xml` for normal site indexing; do not change old publication
 dates just to make articles appear fresh.
 
-## Google Tag Manager events
+## Yandex Metrica consent-gated events
 
-The site pushes these events to `dataLayer` when a visitor activates a link:
+With analytics consent, the site sends equivalent named Yandex Metrica `reachGoal` events when a visitor activates a link or submits the form:
 
 - `messenger_open`: Telegram or MAX contact link; `contact_channel` is `telegram` or `max`.
 - `email_open`: email contact link.
@@ -319,8 +319,4 @@ The site pushes these events to `dataLayer` when a visitor activates a link:
 - `consulting_form_submit`: the API has accepted the form and queued its notification.
 
 Each event includes `link_position` and `page_path`. Messenger and email link
-activations do not confirm a message was sent. To send these events to GA4, configure a GTM
-Custom Event trigger and GA4 Event tag for each event, map the desired data layer
-variables, and publish the container. Check the events in GTM Preview and GA4
-DebugView after deployment. Avoid collecting link URLs, which may contain
-attribution parameters.
+activations do not confirm a message was sent. Configure matching JavaScript-event goals in Yandex Metrica (the Google Tag Manager container has been removed). Confirm them in the Metrica dashboard; a historical GA4 report will not automatically transfer.

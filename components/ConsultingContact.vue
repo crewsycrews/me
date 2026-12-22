@@ -6,6 +6,8 @@ const phoneEndpoint = import.meta.dev && api === "https://cassey.danilrodin.ru"
   ? "/api/consulting/phone"
   : `${api}/consulting/phone`;
 const analyticsConsent = useAnalyticsConsent();
+const consent = ref(false);
+const consentVersion = "2026-12-22";
 const task = ref("");
 const replyTo = ref("");
 const ready = ref(false);
@@ -28,6 +30,7 @@ async function submit() {
     return;
   }
 
+  if (!consent.value) { formError.value = "Для отправки подтвердите отдельное согласие."; return; }
   sending.value = true;
   try {
     if (lastSubmission?.task !== taskText || lastSubmission.replyTo !== contact) {
@@ -35,7 +38,7 @@ async function submit() {
     }
     const result = await $fetch<{ accepted: boolean }>(`${api}/consulting/lead`, {
       method: "POST",
-      body: lastSubmission,
+      body: { ...lastSubmission, consent: true, consentVersion },
       timeout: 10000,
     });
     if (result?.accepted !== true) throw new Error("Submission not accepted");
@@ -43,9 +46,9 @@ async function submit() {
     task.value = "";
     replyTo.value = "";
     lastSubmission = undefined;
-    const analytics = window as Window & { dataLayer?: Record<string, string>[] };
-    if (analyticsConsent.value === "accepted") analytics.dataLayer?.push({
-      event: "consulting_form_submit",
+    consent.value = false;
+    const analytics = window as Window & { ym?: (...args: unknown[]) => void };
+    if (analyticsConsent.value === "accepted") analytics.ym?.(112425727, "reachGoal", "consulting_form_submit", {
       contact_channel: "form",
       link_position: "consulting_contact",
       page_path: window.location.pathname,
@@ -106,7 +109,9 @@ async function callPhone() {
           :readonly="sending"
         />
       </label>
-      <button class="submit-button w-fit" type="submit" :disabled="!ready || sending">
+      <p class="text-xs text-white/70">Указывайте только свои контакты и общую информацию о задаче, без паролей, чужих персональных данных и конфиденциальных документов.</p>
+      <label class="flex items-start gap-2 text-sm"><input v-model="consent" type="checkbox" required :disabled="sending" class="mt-1 shrink-0" /><span>Я даю <NuxtLink to="/consent/#consulting" target="_blank" class="underline">согласие на обработку персональных данных для ответа на заявку</NuxtLink>. <NuxtLink to="/privacy/" target="_blank" class="underline">Политика обработки данных</NuxtLink>.</span></label>
+      <button class="submit-button w-fit" type="submit" :disabled="!ready || sending || !consent">
         {{ sending ? 'Отправляю…' : 'Отправить задачу' }}
       </button>
       <p v-if="formError" class="text-sm text-red-200" role="alert">{{ formError }}</p>

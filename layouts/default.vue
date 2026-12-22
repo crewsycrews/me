@@ -74,6 +74,13 @@ const isLinkActive = (linkPath: string) => {
         <slot />
       </div>
     </main>
+    <footer class="mx-auto mt-8 w-full max-w-4xl border-t border-white/10 py-3 text-xs leading-relaxed text-white/65">
+      <p>{{ isRussian ? "ИП Родин Данил Владимирович" : "Individual entrepreneur Danil Vladimirovich Rodin" }} · {{ isRussian ? "ИНН" : "Tax ID" }} 143410863614 · {{ isRussian ? "ОГРНИП" : "Registration No." }} 325619600015494</p>
+      <p class="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1">
+        <NuxtLink :to="localePath('/privacy')">{{ isRussian ? "Политика обработки персональных данных" : "Personal data policy" }}</NuxtLink>
+        <a href="mailto:danre1@bk.ru">danre1@bk.ru</a>
+      </p>
+    </footer>
     <CookieNotice />
   </div>
 </template>

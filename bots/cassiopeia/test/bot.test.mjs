@@ -31,7 +31,7 @@ function complete(store, startId = 1, payload = '') {
   processUpdate(store, update(startId, { text: `/start ${payload}`.trim() }), config);
   processUpdate(store, update(startId + 1, { contact: { user_id: 42, phone_number: '+79991234567', first_name: 'Анна <b>', last_name: '& Co' } }), config);
   assert.equal(store.getSession(42).step, 'request');
-  assert.equal(messages(store).at(-1).text, 'Сформулируйте ваш запрос своими словами.');
+  assert.equal(messages(store).at(-1).text, 'Сформулируйте ваш запрос своими словами, без паролей, чужих контактов и конфиденциальных данных.');
   assert.deepEqual(messages(store).at(-1).attachments, []);
   processUpdate(store, update(startId + 2, { text: 'Нужен сайт 🪐' }), config);
 }
@@ -47,7 +47,7 @@ test('full lead, attribution, exact questions, owner delivery and replay dedupli
   assert.equal(lead.name, 'Анна Иванова');
   assert.equal(lead.request, 'Нужен сайт 🪐');
   assert.ok(messages(store).every(m => m.text !== 'Как к вам обращаться?'));
-  assert.ok(messages(store).some(m => m.text === 'Сформулируйте ваш запрос своими словами.'));
+  assert.ok(messages(store).some(m => m.text === 'Сформулируйте ваш запрос своими словами, без паролей, чужих контактов и конфиденциальных данных.'));
   assert.ok(messages(store).some(m => m.attachments?.[0]?.payload.buttons[0][0].type === 'request_contact'));
   assert.match(messages(store, 999)[0].text, /utm_custom: a&b/);
   assert.match(messages(store, 999)[0].text, /Имя: Анна Иванова/);
@@ -104,7 +104,7 @@ test('old name drafts advance safely without treating a name reply as the reques
     assert.equal(store.getSession(42).step, 'request');
     assert.equal(store.getSession(42).name, 'Анна Иванова');
     assert.equal(store.getSession(42).phone, '12345');
-    assert.equal(messages(store).at(-1).text, 'Сформулируйте ваш запрос своими словами.');
+    assert.equal(messages(store).at(-1).text, 'Сформулируйте ваш запрос своими словами, без паролей, чужих контактов и конфиденциальных данных.');
     const count = rows(store, 'leads').length;
     processUpdate(store, update(id++, { text: 'Нужен сайт' }), config);
     assert.equal(rows(store, 'leads').length, count + 1);

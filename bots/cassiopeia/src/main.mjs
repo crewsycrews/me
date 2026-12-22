@@ -5,6 +5,7 @@ import { createHttpServer } from './http.mjs';
 import { createMax, deliverPending } from './max.mjs';
 
 async function main() {
+  process.umask(0o077);
   const token = process.env.MAX_BOT_TOKEN || '';
   const botUsername = (process.env.MAX_BOT_USERNAME || '').replace(/^@/, '');
   const ownerUserId = Number(process.env.OWNER_USER_ID || 0);

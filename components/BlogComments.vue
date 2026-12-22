@@ -6,7 +6,7 @@ type CommentPage = { comments: Comment[]; next: number | null };
 type Challenge = { id: string; question: string };
 
 const props = defineProps<{ slug: string }>();
-const { isRussian, dateLocale } = useSiteLocale();
+const { isRussian, dateLocale, localePath } = useSiteLocale();
 const api = useRuntimeConfig().public.blogCommentsApi;
 
 const copy = computed(() => isRussian.value ? {
@@ -14,7 +14,10 @@ const copy = computed(() => isRussian.value ? {
   empty: "Комментариев пока нет.",
   more: "Показать ещё",
   open: "Оставить комментарий",
-  name: "Имя или псевдоним",
+  consent: "Я даю отдельное согласие на обработку комментария.",
+  privacy: "Политика обработки данных",
+  warning: "Комментарий будет опубликован анонимно после модерации. Не указывайте имена, телефоны, email и другие идентифицирующие данные.",
+  identifying: "Удалите контактные и идентифицирующие данные.",
   body: "Комментарий",
   check: "Проверочный вопрос",
   refresh: "Получить новый вопрос",
@@ -32,7 +35,10 @@ const copy = computed(() => isRussian.value ? {
   empty: "No comments yet.",
   more: "Show more",
   open: "Leave a comment",
-  name: "Name or nickname",
+  consent: "I give separate consent to processing my comment.",
+  privacy: "Personal data policy",
+  warning: "Your comment will be published anonymously after moderation. Do not include names, phone numbers, emails or other identifying details.",
+  identifying: "Remove contact and identifying information.",
   body: "Comment",
   check: "Verification question",
   refresh: "Get a new question",
@@ -53,14 +59,15 @@ const next = ref<number | null>(null);
 const loading = ref(false);
 const listError = ref(false);
 const formOpen = ref(false);
-const name = ref("");
+const consent = ref(false);
+const consentVersion = "2026-12-22";
 const body = ref("");
 const answer = ref("");
 const challenge = ref<Challenge>();
 const loadingChallenge = ref(false);
 const sending = ref(false);
 const accepted = ref(false);
-const formError = ref<"sendError" | "captchaError" | "wrong" | "rate">();
+const formError = ref<"sendError" | "captchaError" | "wrong" | "rate" | "identifying">();
 
 const loadComments = async (before?: number) => {
   loading.value = true;
@@ -113,7 +120,7 @@ const refreshChallenge = () => {
 };
 
 const submit = async () => {
-  if (!challenge.value || sending.value) return;
+  if (!challenge.value || sending.value || !consent.value) return;
   sending.value = true;
   formError.value = undefined;
   try {
@@ -121,13 +128,14 @@ const submit = async () => {
       baseURL: api,
       query: { slug: props.slug },
       method: "POST",
-      body: { name: name.value, body: body.value, captchaId: challenge.value.id, answer: answer.value.trim() },
+      body: { body: body.value, captchaId: challenge.value.id, answer: answer.value.trim(), consent: true, consentVersion },
       timeout: 8000,
       retry: 0,
     });
     accepted.value = true;
     formOpen.value = false;
     body.value = "";
+    consent.value = false;
     answer.value = "";
     challenge.value = undefined;
   } catch (error) {
@@ -136,7 +144,7 @@ const submit = async () => {
       formError.value = "wrong";
       await loadChallenge();
     } else {
-      formError.value = status === 429 ? "rate" : "sendError";
+      formError.value = (error as FetchError).data?.error === "identifying" ? "identifying" : status === 429 ? "rate" : "sendError";
     }
   } finally {
     sending.value = false;
@@ -157,7 +165,7 @@ onMounted(() => { void loadComments(); });
     <ul v-if="comments.length" class="mt-3 divide-y divide-white/15">
       <li v-for="comment in comments" :key="comment.id" class="py-4">
         <div class="flex flex-wrap items-baseline gap-x-3">
-          <strong class="break-all">{{ comment.name }}</strong>
+          <strong class="break-all">{{ isRussian ? "Гость" : "Guest" }}</strong>
           <time :datetime="new Date(comment.createdAt).toISOString()" class="text-sm opacity-75">
             {{ formatDate(comment.createdAt) }}
           </time>
@@ -183,10 +191,7 @@ onMounted(() => { void loadComments(); });
     </button>
     <form v-if="formOpen" class="ym-hide-content mt-6 max-w-xl" @submit.prevent="submit">
       <fieldset :disabled="sending" class="space-y-4">
-        <label class="block">
-          <span class="mb-1 block">{{ copy.name }}</span>
-          <input v-model.trim="name" name="name" autocomplete="nickname" required maxlength="60" :class="inputClass" />
-        </label>
+        <p class="text-sm text-white/70">{{ copy.warning }}</p>
         <label class="block">
           <span class="mb-1 block">{{ copy.body }}</span>
           <textarea v-model.trim="body" name="comment" required maxlength="2000" rows="4" :class="inputClass" />
@@ -207,8 +212,9 @@ onMounted(() => { void loadComments(); });
           />
         </label>
         <p v-if="formError" role="alert">{{ copy[formError] }}</p>
+        <label class="flex items-start gap-2 text-sm"><input v-model="consent" type="checkbox" required class="mt-1 shrink-0" /><span><NuxtLink :to="localePath('/consent') + '#comments'" target="_blank" class="underline">{{ copy.consent }}</NuxtLink> <NuxtLink :to="localePath('/privacy')" target="_blank" class="underline">{{ copy.privacy }}</NuxtLink>.</span></label>
         <div class="flex flex-wrap gap-3">
-          <button type="submit" :class="buttonClass" :disabled="!challenge || sending">{{ copy.send }}</button>
+          <button type="submit" :class="buttonClass" :disabled="!challenge || sending || !consent">{{ copy.send }}</button>
           <button type="button" :class="buttonClass" :disabled="loadingChallenge" @click="refreshChallenge">
             {{ copy.refresh }}
           </button>
