@@ -78,9 +78,8 @@ const isLinkActive = (linkPath: string) => {
       <p>{{ isRussian ? "ИП Родин Данил Владимирович" : "Individual entrepreneur Danil Vladimirovich Rodin" }} · {{ isRussian ? "ИНН" : "Tax ID" }} 143410863614 · {{ isRussian ? "ОГРНИП" : "Registration No." }} 325619600015494</p>
       <p class="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1">
         <NuxtLink :to="localePath('/privacy')">{{ isRussian ? "Политика обработки персональных данных" : "Personal data policy" }}</NuxtLink>
-        <a href="mailto:danre1@bk.ru">danre1@bk.ru</a>
+        <CookieNotice />
       </p>
     </footer>
-    <CookieNotice />
   </div>
 </template>

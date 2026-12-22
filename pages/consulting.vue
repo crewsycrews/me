@@ -155,7 +155,7 @@ usePageSeo({
       <div class="intro space-y-4 text-base sm:text-lg">
         <p>{{ copy.intro }}</p>
         <p class="text-white/75">{{ copy.offer }}</p>
-        <div v-if="isRussian" class="flex flex-wrap items-center gap-3">
+        <div v-if="isRussian" id="commando-actions" class="flex flex-wrap items-center gap-3">
           <a
             href="#consulting-contact"
             class="contact-link primary-contact"

@@ -33,18 +33,18 @@ function choose(value: AnalyticsConsent) {
 </script>
 
 <template>
-  <div v-if="ready" class="mx-auto mt-4 w-full max-w-4xl text-right">
+  <span v-if="ready">
     <button
       v-if="!open"
       type="button"
-      class="rounded px-2 py-1 text-xs text-white/60 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d4ef99]"
+      class="rounded text-[#d4ef99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4ef99]"
       @click="open = true"
     >{{ isRussian ? "Настройки cookies" : "Cookie settings" }}</button>
     <Teleport to="body">
       <section
         v-if="open"
         aria-labelledby="cookie-notice-title"
-        class="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-xl rounded-lg border border-[#d4ef99]/35 bg-[#171717] p-4 text-left font-['Anonymous_Pro','Fira_Mono',monospace] text-sm leading-relaxed text-white shadow-xl"
+        class="fixed bottom-3 right-3 z-[100] w-[calc(100%-1.5rem)] max-w-sm rounded-lg border border-[#d4ef99]/35 bg-[#171717] p-4 text-left font-['Anonymous_Pro','Fira_Mono',monospace] text-sm leading-relaxed text-white shadow-xl"
       >
         <h2 id="cookie-notice-title" class="mb-1 font-bold text-[#d4ef99]">
           {{ isRussian ? "Cookies и аналитика" : "Cookies and analytics" }}
@@ -56,7 +56,6 @@ function choose(value: AnalyticsConsent) {
         <p class="mt-1 text-xs text-white/70">
           <NuxtLink :to="localePath('/privacy')" class="text-[#d4ef99] underline">{{ isRussian ? "Политика обработки данных" : "Personal data policy" }}</NuxtLink> ·
           <a href="https://yandex.ru/legal/confidential/ru/" class="text-[#d4ef99] underline" target="_blank" rel="noopener noreferrer">{{ isRussian ? "Яндекс" : "Yandex" }}</a>
-          · {{ isRussian ? "Выбор можно изменить внизу сайта." : "Change your choice in the footer." }}
         </p>
         <div class="mt-3 flex flex-wrap gap-2">
           <button type="button" class="cookie-choice" @click="choose('declined')">{{ isRussian ? "Отказаться" : "Decline" }}</button>
@@ -64,7 +63,7 @@ function choose(value: AnalyticsConsent) {
         </div>
       </section>
     </Teleport>
-  </div>
+  </span>
 </template>
 
 <style scoped>

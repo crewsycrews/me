@@ -109,7 +109,6 @@ async function callPhone() {
           :readonly="sending"
         />
       </label>
-      <p class="text-xs text-white/70">Указывайте только свои контакты и общую информацию о задаче, без паролей, чужих персональных данных и конфиденциальных документов.</p>
       <label class="flex items-start gap-2 text-sm"><input v-model="consent" type="checkbox" required :disabled="sending" class="mt-1 shrink-0" /><span>Я даю <NuxtLink to="/consent/#consulting" target="_blank" class="underline">согласие на обработку персональных данных для ответа на заявку</NuxtLink>. <NuxtLink to="/privacy/" target="_blank" class="underline">Политика обработки данных</NuxtLink>.</span></label>
       <button class="submit-button w-fit" type="submit" :disabled="!ready || sending || !consent">
         {{ sending ? 'Отправляю…' : 'Отправить задачу' }}
