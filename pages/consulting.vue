@@ -167,6 +167,7 @@ usePageSeo({
     </header>
 
     <section aria-labelledby="evidence-title" class="section case">
+      <p class="commando-controls">{{ isRussian ? '← → ↓ ↑   X — огонь' : '← → ↓ ↑   X — fire' }}</p>
       <div class="col-span-full">
         <h2 id="evidence-title">{{ copy.evidenceTitle }}</h2>
         <p class="mt-4 text-white/75">{{ copy.evidenceIntro }}</p>
@@ -371,9 +372,22 @@ usePageSeo({
   scroll-margin-top: 8rem;
 }
 .case {
+  position: relative;
   display: grid;
   gap: 1.5rem;
   align-items: center;
+}
+.commando-controls {
+  position: absolute;
+  top: 0.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgb(212 239 153 / 0.7);
+  font-size: 0.75rem;
+  white-space: pre;
+}
+@media (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .commando-controls { display: none; }
 }
 .diagram {
   justify-self: center;

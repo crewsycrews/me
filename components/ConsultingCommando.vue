@@ -161,6 +161,8 @@ function mount(article){
     request();
   }
   function hopHeight(now){const t=(now-hopAt)/660;return t>=0&&t<1?Math.sin(t*Math.PI)*78:0;}
+  function mobileFire(){if(mode!=='game'||ui.reward||!started||!pos)return;const now=performance.now();if(now-lastManual<135)return;lastManual=now;if(enemy)face=aim(enemy).x>=pos.x?1:-1;fireShot(now,true);request();}
+  function mobileJump(){if(mode!=='game'||ui.reward||!started)return;prone=false;hopAt=performance.now();request();}
   function keyboardFloor(delta){if(!platforms.length||mode==='game')return;const from=motion?.to??Math.max(0,current),min=mode==='game'?1:0,max=mode==='game'?level+1:platforms.length-1,to=clamp(from+delta,min,max);if(to===from)return;hopAt=-Infinity;prone=false;if(mode==='game')gameFloor=to;else{browseFloor=to;manualScrollUntil=performance.now()+1600;}scrollToFloor(to);request();}
   const inputTarget=e=>e.target?.closest?.('input,textarea,select,button,[contenteditable=true]');
   const keydown=e=>{if(e.key==='Escape'&&ui.reward){ui.reward=null;return;}if(e.key==='Escape'&&mode==='game'){leaveGame();return;}const isFire=e.code==='KeyX'||['x','ч'].includes((e.key||'').toLowerCase());const isJump=e.code==='Space';if(ui.reward||(!isFire&&!isJump&&!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))||inputTarget(e)||e.altKey||e.ctrlKey||e.metaKey||!started)return;e.preventDefault();if(isFire){const now=performance.now();if(now-lastManual>=135){lastManual=now;if(enemy&&pos)face=aim(enemy).x>=pos.x?1:-1;fireShot(now,true);}request();return;}if(isJump||e.key==='ArrowUp'||e.key==='ArrowDown'){if(e.repeat)return;const now=performance.now();if(isJump){prone=false;hopAt=now;}else if(e.key==='ArrowUp'){if(mode==='game'){lastUp=now;prone=false;hopAt=now;}else if(now-lastUp<=320){lastUp=-Infinity;keyboardFloor(-1);}else{lastUp=now;prone=false;hopAt=now;}}else{if(now-lastDown<=320){lastDown=-Infinity;keyboardFloor(1);}else{lastDown=now;hopAt=-Infinity;prone=true;}}}else keys.add(e.key);request();};
@@ -171,10 +173,20 @@ function mount(article){
   Promise.all(Object.entries(ASSETS).map(async([k,v])=>[k,await load(v)])).then(entries=>{if(dead)return;const a=Object.fromEntries(entries);frames={run:RUN.map(b=>cut(a.hero,b,true)),roll:ROLL.map(b=>cut(a.hero,b,true)),idle:cut(a.hero,IDLE,true),fire:cut(a.hero,FIRE,true),proneLeft:cut(a.prone,[0,0,162,73],true),proneRight:cut(a.prone,[162,0,162,73],true),bossExplosion:[[0,0,34,34],[34,0,27,34],[61,0,18,34],[79,0,27,34],[106,0,31,34],[137,0,34,34]].map(b=>cut(a.bossExplosionNew,b)),flame:[0,17,34,52,70,88,105,123,141,159,176].map((y,i,ys)=>cut(a.bossFlame,[0,y,114,(ys[i+1]??193)-y])),r:a.r,bullet:cut(a.red,[53,19,9,10]),portal:[[4,49,28,30],[43,47,31,32],[41,84,33,38]].map(b=>cut(a.red,b)),enemies:{normal:ENEMY.map(b=>cut(a.enemy,b)),blueNormal:ENEMY.map(b=>cut(a.enemyBlue,b)),redNormal:ENEMY.map(b=>cut(a.enemyRed,b)),soldier:SPECIAL_SOLDIER.map(b=>cut(a.soldier,b)),xeno:XENO.map(b=>cut(a.xeno,b)),boss:BOSS.map(b=>cut(a.boss,b))},blueBig:[0,34,68,102].map(x=>cut(a.blue,[x,0,34,33])),blueSmall:[0,34,68,102].map(x=>cut(a.blue,[x,33,34,15]))};layoutSync();request();}).catch(e=>{console.warn('IT Commando: could not load sprites',e);destroy();});
   function destroy(){if(dead)return;dead=true;cancelAnimationFrame(raf);clearTimeout(resizeTimer);ro?.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',onResize);removeEventListener('keydown',keydown);removeEventListener('keyup',keyup);removeEventListener('blur',blur);document.removeEventListener('visibilitychange',onScroll);contact.style.paddingBottom=oldPadding;article.style.position=oldArticlePosition;restoreBlocks();cta.removeEventListener('click',goContact);if(oldCTAHref===null)cta.removeAttribute('href');else cta.setAttribute('href',oldCTAHref);cta.style.opacity=oldCTAOpacity;cta.style.transform=oldCTATransform;cta.style.transition=oldCTATransition;Object.assign(cta.style,oldButton);if(ctaGroup&&oldGroup)Object.assign(ctaGroup.style,oldGroup);ui.choice=false;ui.playing=false;ui.reward=null;ctx.clearRect(0,0,layer.width,layer.height);if(layer.parentElement!==document.body)document.body.append(layer);Object.assign(layer.style,{position:'fixed',inset:'0',width:'100%',height:'100%',top:'0',left:'0'});}
   // Expose an unobtrusive read-only snapshot for testing and an optional replay hook.
-  return {article,destroy,startGame,leaveGame,goContact,returnToLevel:()=>scrollToFloor(gameFloor),getState:()=>({started,current,target:platforms.length?target():null,motion:motion?.type??null,collected,kills,won,mode,health,damageSource,enemyPosition:enemy?{x:enemy.x,y:enemy.y,h:enemy.h??null}:null,level:level+1,gameFloor,prone,hop:hopHeight(performance.now())>0,score,goal:GOALS[level],choiceReady:!!playButton,enemyKind:enemy?.kind??null,enemyMaxHP:enemy?.maxHP??null,enemyHP:enemy?.hp??null,enemyState:enemy?.state??null,shots:shots.length,lastFire,spritesReady:!!frames,mobileDocumentLayer:!!surface.mobile,canvasSize:[surface.w,surface.h],hero:pos?{...pos}:null})};
+  return {article,destroy,startGame,leaveGame,goContact,mobileFire,mobileJump,returnToLevel:()=>scrollToFloor(gameFloor),getState:()=>({started,current,target:platforms.length?target():null,motion:motion?.type??null,collected,kills,won,mode,health,damageSource,enemyPosition:enemy?{x:enemy.x,y:enemy.y,h:enemy.h??null}:null,level:level+1,gameFloor,prone,hop:hopHeight(performance.now())>0,score,goal:GOALS[level],choiceReady:!!playButton,enemyKind:enemy?.kind??null,enemyMaxHP:enemy?.maxHP??null,enemyHP:enemy?.hp??null,enemyState:enemy?.state??null,shots:shots.length,lastFire,spritesReady:!!frames,mobileDocumentLayer:!!surface.mobile,canvasSize:[surface.w,surface.h],hero:pos?{...pos}:null})};
 }
 let instance = null;
 let motionPreference;
+let fireTimer = null;
+function stopMobileFire() { clearInterval(fireTimer); fireTimer = null; }
+function startMobileFire(event) {
+  if (fireTimer !== null) return;
+  event.currentTarget.setPointerCapture(event.pointerId);
+  instance?.mobileFire();
+  fireTimer = setInterval(() => instance?.mobileFire(), 140);
+}
+function onVisibilityChange() { if (document.hidden) stopMobileFire(); }
+watch(() => ui.playing, playing => { if (!playing) stopMobileFire(); });
 function syncMotionPreference() {
   instance?.destroy(); instance = null;
   if (!motionPreference.matches && canvas.value) {
@@ -182,8 +194,8 @@ function syncMotionPreference() {
     if (article) instance = mount(article);
   }
 }
-onMounted(() => { motionPreference = matchMedia('(prefers-reduced-motion: reduce)'); syncMotionPreference(); motionPreference.addEventListener('change', syncMotionPreference); });
-onBeforeUnmount(() => { motionPreference?.removeEventListener('change', syncMotionPreference); instance?.destroy(); });
+onMounted(() => { motionPreference = matchMedia('(prefers-reduced-motion: reduce)'); syncMotionPreference(); motionPreference.addEventListener('change', syncMotionPreference); window.addEventListener('blur', stopMobileFire); document.addEventListener('visibilitychange', onVisibilityChange); });
+onBeforeUnmount(() => { stopMobileFire(); window.removeEventListener('blur', stopMobileFire); document.removeEventListener('visibilitychange', onVisibilityChange); motionPreference?.removeEventListener('change', syncMotionPreference); instance?.destroy(); });
 </script>
 
 <template>
@@ -197,6 +209,10 @@ onBeforeUnmount(() => { motionPreference?.removeEventListener('change', syncMoti
       <div :aria-label="`Жизни ${ui.health} из 4`" class="commando-hearts">{{ '♥'.repeat(Math.ceil(ui.health)) }}{{ '♡'.repeat(4 - Math.ceil(ui.health)) }}</div>
       <div>{{ ui.progress }}</div>
       <div class="commando-hud-actions"><button type="button" @click="instance?.returnToLevel()">К уровню</button><button type="button" @click="instance?.leaveGame()">Выйти из игры</button></div>
+    </div>
+    <div v-if="ui.playing" class="commando-mobile-controls">
+      <button type="button" @pointerdown.prevent="instance?.mobileJump()">Прыжок</button>
+      <button type="button" @pointerdown.prevent="startMobileFire" @pointerup="stopMobileFire" @pointercancel="stopMobileFire" @lostpointercapture="stopMobileFire" @contextmenu.prevent>Огонь</button>
     </div>
     <div v-if="ui.reward" class="commando-backdrop" @click.self="ui.reward = null">
       <div class="commando-reward" role="dialog" aria-modal="true" aria-label="Награда за игру">
@@ -215,6 +231,13 @@ onBeforeUnmount(() => { motionPreference?.removeEventListener('change', syncMoti
 .commando-hud { position:fixed; left:12px; bottom:14px; z-index:13; padding:8px 11px; background:#0f0f0ff2; border:2px solid #d4ef99; color:#d4ef99; font:bold 12px/1.3 monospace; box-shadow:3px 3px #000; max-width:calc(100vw - 24px) }
 .commando-hearts { color:#ed303a; font-size:22px; letter-spacing:4px; margin-bottom:5px }
 .commando-hud-actions { display:flex; gap:12px; margin-top:8px }.commando-hud button { text-decoration:underline }
+.commando-mobile-controls { display:none }
+@media (pointer: coarse) {
+  .commando-hud { top:max(12px, env(safe-area-inset-top)); bottom:auto }
+  .commando-mobile-controls { position:fixed; z-index:13; left:12px; right:12px; bottom:max(14px, env(safe-area-inset-bottom)); display:flex; justify-content:space-between; pointer-events:none }
+  .commando-mobile-controls button { pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; min-width:90px; min-height:56px; padding:12px 16px; border:2px solid #d4ef99; border-radius:.5rem; background:#0f0f0feF; color:#d4ef99; font:bold 14px monospace }
+  .commando-mobile-controls button:active { background:#d4ef99; color:#14190d }
+}
 .commando-backdrop { position:fixed; z-index:10000; inset:0; display:grid; place-items:center; padding:20px; background:#000b }
 .commando-reward { position:relative; max-width:560px; width:100%; text-align:center; padding:40px 24px 32px; background:#131810; border:4px solid #d4ef99; box-shadow:0 0 0 5px #111,0 0 0 8px #d4ef99,9px 10px 0 8px #000; color:#f5ffc8; font-family:monospace }
 .commando-close { position:absolute; right:9px; top:7px; color:#d4ef99; font:bold 26px monospace }.commando-title { font:bold clamp(18px,4.4vw,36px)/1.25 monospace; text-transform:uppercase; text-shadow:3px 3px #8e3f22 }.commando-title strong { color:#ff9e59; font-size:1.55em }.commando-reward p { margin:20px auto 0; color:#d4ef99; max-width:400px }.commando-reward a { display:inline-block; margin-top:20px; padding:13px 22px; background:#d4ef99; color:#10130d; font-weight:bold; box-shadow:5px 5px #536339 }
