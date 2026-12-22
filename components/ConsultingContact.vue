@@ -5,6 +5,7 @@ const api = useRuntimeConfig().public.consultingApi.replace(/\/$/, "");
 const phoneEndpoint = import.meta.dev && api === "https://cassey.danilrodin.ru"
   ? "/api/consulting/phone"
   : `${api}/consulting/phone`;
+const analyticsConsent = useAnalyticsConsent();
 const task = ref("");
 const replyTo = ref("");
 const ready = ref(false);
@@ -43,7 +44,7 @@ async function submit() {
     replyTo.value = "";
     lastSubmission = undefined;
     const analytics = window as Window & { dataLayer?: Record<string, string>[] };
-    (analytics.dataLayer ??= []).push({
+    if (analyticsConsent.value === "accepted") analytics.dataLayer?.push({
       event: "consulting_form_submit",
       contact_channel: "form",
       link_position: "consulting_contact",

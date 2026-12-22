@@ -74,5 +74,6 @@ const isLinkActive = (linkPath: string) => {
         <slot />
       </div>
     </main>
+    <CookieNotice />
   </div>
 </template>
