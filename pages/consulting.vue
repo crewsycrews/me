@@ -2,7 +2,8 @@
 definePageMeta({ alias: ["/en/consulting"] });
 
 const { locale, isRussian, localePath } = useSiteLocale();
-const maxHref = "https://max.ru/u/f9LHodD0cOLwjANo6WChcNeE-FRCn1aMkH2eeM5r1KTcNSKjFSgVfz8R1M0";
+const maxHref =
+  "https://max.ru/u/f9LHodD0cOLwjANo6WChcNeE-FRCn1aMkH2eeM5r1KTcNSKjFSgVfz8R1M0";
 const copy = computed(() =>
   isRussian.value
     ? {
@@ -28,9 +29,18 @@ const copy = computed(() =>
           "Ночью я поэтапно перенёс подключения и проверил связь. Отель получил актуальную схему сети, по которой я позже отделил гостевой Wi-Fi от сети сотрудников.",
         ],
         links: [
-          { path: "/blog/2026-09-07-hotel-admin-part-2", label: "Как я менял сеть →" },
-          { path: "/blog/2026-10-15-hotel-admin-part-3", label: "Гостевой Wi-Fi →" },
-          { path: "/blog/2026-09-04-hotel-admin-part-1", label: "Обновление сервера →" },
+          {
+            path: "/blog/2026-09-07-hotel-admin-part-2",
+            label: "Как я менял сеть →",
+          },
+          {
+            path: "/blog/2026-10-15-hotel-admin-part-3",
+            label: "Гостевой Wi-Fi →",
+          },
+          {
+            path: "/blog/2026-09-04-hotel-admin-part-1",
+            label: "Обновление сервера →",
+          },
         ],
         servicesTitle: "Какие задачи я могу взять на себя",
         services: [
@@ -55,7 +65,8 @@ const copy = computed(() =>
           "До начала работы согласуем объём, сроки и стоимость. Если нужна диагностика, оценим её отдельно. Если задача требует команды, скажу об этом сразу.",
           "После запуска передам документацию, чтобы ваши сотрудники могли поддерживать систему сами. Могу остаться на связи и взять сопровождение на себя.",
         ],
-        format: "Я работаю удалённо из Таганрога (кремниевой долины РФ). Если нужно личное присутствие, готов приехать. Условия выезда и график поддержки обсудим отдельно.",
+        format:
+          "Я работаю удалённо из Таганрога (кремниевой долины РФ). Если нужно личное присутствие, готов приехать. Условия выезда и график поддержки обсудим отдельно.",
         contactTitle: "Какую задачу вы бы мне доверили?",
         contactText:
           "Расскажите своими словами, что сейчас мешает работе или что вы хотите запустить. Техническое задание не нужно. Я предложу, с чего начать, и расскажу, что могу взять на себя.",
@@ -76,7 +87,8 @@ const copy = computed(() =>
         story:
           "I launched products and led teams before modern AI tools appeared. Now I use AI to understand code and verify solutions faster, taking on work that previously required a team.",
         experienceLabel: "Explore my work history →",
-        evidenceTitle: "How I used AI to upgrade the network at Bristol Spa Hotel",
+        evidenceTitle:
+          "How I used AI to upgrade the network at Bristol Spa Hotel",
         evidenceIntro:
           "Bristol Spa Hotel needed new core switches. Disconnecting just one could take the whole hotel offline, and the cable labels didn’t always match the old diagrams.",
         evidence: [
@@ -84,9 +96,18 @@ const copy = computed(() =>
           "I moved the connections in stages overnight and checked connectivity. The hotel received an updated network map, which I later used to separate guest Wi-Fi from the staff network.",
         ],
         links: [
-          { path: "/blog/2026-09-07-hotel-admin-part-2", label: "Replacing the switches →" },
-          { path: "/blog/2026-10-15-hotel-admin-part-3", label: "Guest Wi-Fi →" },
-          { path: "/blog/2026-09-04-hotel-admin-part-1", label: "Server upgrade →" },
+          {
+            path: "/blog/2026-09-07-hotel-admin-part-2",
+            label: "Replacing the switches →",
+          },
+          {
+            path: "/blog/2026-10-15-hotel-admin-part-3",
+            label: "Guest Wi-Fi →",
+          },
+          {
+            path: "/blog/2026-09-04-hotel-admin-part-1",
+            label: "Server upgrade →",
+          },
         ],
         servicesTitle: "What I can take on",
         services: [
@@ -111,7 +132,8 @@ const copy = computed(() =>
           "We agree on scope, timing and cost before work begins. If we need an investigation, I’ll estimate that separately. If the work needs a team, I’ll tell you up front.",
           "After launch, I hand over documentation so your staff can maintain the system themselves. I can also stay on to provide ongoing support.",
         ],
-        format: "I work remotely from Taganrog (Russia’s Silicon Valley). If you need me on site, I can travel. We’ll discuss travel arrangements and support hours separately.",
+        format:
+          "I work remotely from Taganrog (Russia’s Silicon Valley). If you need me on site, I can travel. We’ll discuss travel arrangements and support hours separately.",
         contactTitle: "What would you like me to take on?",
         contactText:
           "Tell me what’s getting in the way or what you’d like to launch. No technical brief needed. I’ll suggest where to start and explain what I can handle myself.",
@@ -136,7 +158,9 @@ usePageSeo({
 </script>
 
 <template>
-  <article class="consulting mx-auto w-full max-w-4xl px-3 pb-12 text-left sm:px-6">
+  <article
+    class="consulting mx-auto w-full max-w-4xl px-3 pb-12 text-left sm:px-6"
+  >
     <header class="hero">
       <p class="byline text-sm">{{ copy.byline }}</p>
       <h1 class="font-bold">
@@ -155,46 +179,21 @@ usePageSeo({
       <div class="intro space-y-4 text-base sm:text-lg">
         <p>{{ copy.intro }}</p>
         <p class="text-white/75">{{ copy.offer }}</p>
-        <div v-if="isRussian" id="commando-actions" class="flex flex-wrap items-center gap-3">
+        <div
+          v-if="isRussian"
+          id="commando-actions"
+          class="flex flex-wrap items-center gap-3"
+        >
           <a
             href="#consulting-contact"
             class="contact-link primary-contact"
             data-analytics-event="consulting_form_open"
             data-analytics-position="consulting_hero"
-          >{{ copy.cta }}</a>
+            >{{ copy.cta }}</a
+          >
         </div>
       </div>
     </header>
-
-    <section aria-labelledby="evidence-title" class="section case">
-      <p class="commando-controls">{{ isRussian ? '← → ↓ ↑   X — огонь' : '← → ↓ ↑   X — fire' }}</p>
-      <div class="col-span-full">
-        <h2 id="evidence-title">{{ copy.evidenceTitle }}</h2>
-        <p class="mt-4 text-white/75">{{ copy.evidenceIntro }}</p>
-      </div>
-      <div class="space-y-4">
-        <p v-for="paragraph in copy.evidence" :key="paragraph" class="text-white/75">
-          {{ paragraph }}
-        </p>
-      </div>
-      <ConsultingIllustration scene="network" class="diagram" />
-      <a
-        v-if="isRussian"
-        href="#consulting-contact"
-        class="contact-link w-fit"
-        data-analytics-event="consulting_form_open"
-        data-analytics-position="consulting_bristol_case"
-      >Обсудить похожую задачу</a>
-      <div class="col-span-full flex flex-wrap gap-x-6 gap-y-3 text-sm">
-        <NuxtLink
-          v-for="link in copy.links"
-          :key="link.path"
-          :to="localePath(link.path)"
-          class="underline decoration-[#d4ef99]/40 underline-offset-4"
-          >{{ link.label }}</NuxtLink
-        >
-      </div>
-    </section>
 
     <section aria-labelledby="story-title" class="section">
       <h2 id="story-title">{{ copy.storyTitle }}</h2>
@@ -248,10 +247,51 @@ usePageSeo({
 
     <section aria-labelledby="process-title" class="section">
       <h2 id="process-title">{{ copy.processTitle }}</h2>
-      <p v-for="paragraph in copy.process" :key="paragraph" class="mt-4 text-white/75">
+      <p
+        v-for="paragraph in copy.process"
+        :key="paragraph"
+        class="mt-4 text-white/75"
+      >
         {{ paragraph }}
       </p>
       <p class="mt-5 text-sm text-white/65">{{ copy.format }}</p>
+    </section>
+
+    <section aria-labelledby="evidence-title" class="section case">
+      <p class="commando-controls">
+        {{ isRussian ? "← → ↓ ↑   X — огонь" : "← → ↓ ↑   X — fire" }}
+      </p>
+      <div class="col-span-full">
+        <h2 id="evidence-title">{{ copy.evidenceTitle }}</h2>
+        <p class="mt-4 text-white/75">{{ copy.evidenceIntro }}</p>
+      </div>
+      <div class="space-y-4">
+        <p
+          v-for="paragraph in copy.evidence"
+          :key="paragraph"
+          class="text-white/75"
+        >
+          {{ paragraph }}
+        </p>
+      </div>
+      <ConsultingIllustration scene="network" class="diagram" />
+      <a
+        v-if="isRussian"
+        href="#consulting-contact"
+        class="contact-link w-fit"
+        data-analytics-event="consulting_form_open"
+        data-analytics-position="consulting_bristol_case"
+        >Обсудить похожую задачу</a
+      >
+      <div class="col-span-full flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <NuxtLink
+          v-for="link in copy.links"
+          :key="link.path"
+          :to="localePath(link.path)"
+          class="underline decoration-[#d4ef99]/40 underline-offset-4"
+          >{{ link.label }}</NuxtLink
+        >
+      </div>
     </section>
 
     <section
@@ -387,7 +427,9 @@ usePageSeo({
   white-space: pre;
 }
 @media (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .commando-controls { display: none; }
+  .commando-controls {
+    display: none;
+  }
 }
 .diagram {
   justify-self: center;
